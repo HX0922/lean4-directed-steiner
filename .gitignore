@@ -1,0 +1,12 @@
+/.lake/
+/build/
+.lean-beam/
+*.olean
+*.ilean
+*.trace
+*.hash
+__pycache__/
+*.pyc
+.DS_Store
+
+/.beam/
