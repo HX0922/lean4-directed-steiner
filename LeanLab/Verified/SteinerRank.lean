@@ -1,5 +1,7 @@
-import LeanLab.Verified.DirectedSteiner
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import LeanLab.Verified.DirectedSteiner
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
@@ -10,6 +12,8 @@ gained from the whole head conditional on the whole tail and the sources.
 Checking one local inequality per available edge gives a global lower bound.
 -/
 
+@[expose] public section
+
 namespace LeanLab.DirectedSteiner
 
 open Finset Module
@@ -18,7 +22,7 @@ variable {V E K W : Type*} [DecidableEq V] [DecidableEq E]
   [Field K] [AddCommGroup W] [Module K W] [FiniteDimensional K W]
   (I : DirectedSteiner V E) (U : V → Submodule K W)
 
-private noncomputable def spaceDim (A : Submodule K W) : ℕ := finrank K A
+noncomputable def spaceDim (A : Submodule K W) : ℕ := finrank K A
 
 noncomputable def obsRank (X : Finset V) : ℕ := spaceDim (X.sup U)
 

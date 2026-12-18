@@ -32,6 +32,16 @@ import LeanLab
 #print axioms LeanLab.DirectedSteiner.SharingExample.best_pair
 #print axioms LeanLab.DirectedSteiner.rank_bound
 #print axioms LeanLab.DirectedSteiner.rank_family_bound
+#print axioms LeanLab.DirectedSteiner.chainLowerBound_le_cost
+#print axioms LeanLab.DirectedSteiner.split_potential_le_cost
+#print axioms LeanLab.DirectedSteiner.reach_iff_forall_closed
+#print axioms LeanLab.DirectedSteiner.hubReduction_optimum_eq
+#print axioms LeanLab.DirectedSteiner.splitTailStep_optimum_eq
+#print axioms LeanLab.DirectedSteiner.card_reachableClosures_le_pow
+#print axioms LeanLab.DirectedSteiner.xor_optimum_eq
+#print axioms LeanLab.DirectedSteiner.xor_cutLP_feasible
+#print axioms LeanLab.DirectedSteiner.xor_cutLP_lower
+#print axioms LeanLab.DirectedSteiner.xor_unbounded_gap
 LEAN
 AXIOM_OUT="$(lake env lean "$TMP_CHECK" 2>&1)"
 echo "$AXIOM_OUT"

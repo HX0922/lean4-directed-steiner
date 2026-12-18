@@ -1,5 +1,7 @@
-import LeanLab.Verified.DirectedSteiner
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import LeanLab.Verified.DirectedSteiner
+public import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-!
 # Joint lower bounds and mandatory facts for directed Steiner connectivity
@@ -8,6 +10,8 @@ A predicate on vertices gives one bit that becomes true as soon as a matching
 vertex is reached. A table on several bits can give their joint value. Its
 increments only have to be checked on the small projected state space.
 -/
+
+@[expose] public section
 
 namespace LeanLab.DirectedSteiner
 

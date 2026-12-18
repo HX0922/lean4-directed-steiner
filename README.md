@@ -2,16 +2,15 @@
 
 Lean 4 (`v4.37.0`) + Mathlib4 formalization of the **Directed Steiner Hypertree (DSH)** problem (B-connectivity with shared hyperarc costs), certified lower bounds without enumerating exponential cuts, structural tractability, and unbounded separation from the full fractional Cut-LP.
 
-## Verified Modules (`LeanLab/Verified/`, 0 `sorry`)
+## Verified Modules (`LeanLab/Verified/`, 0 `sorry`, 0 warnings)
 - [`LeanLab/Verified/DirectedSteiner.lean`](LeanLab/Verified/DirectedSteiner.lean) — B-reachability (`Reach`), cut equivalence (`connects_iff_coversCuts`), executable closure (`active`/`closure`), exact small-instance solver (`optimum`), and equivalence with rooted DSH (`optimum_eq_iff_dsh`).
 - [`LeanLab/Verified/SteinerSharing.lean`](LeanLab/Verified/SteinerSharing.lean) — Mandatory relation deletion criterion (`requires_iff`), joint state-table lower bounds (`Checks.bound`), shared-budget composition (`sum_bounds`), additive-vs-fractional cut bound, and a machine-checked 3-terminal gap (`LP = 3 < OPT = 4`).
 - [`LeanLab/Verified/SteinerRank.lean`](LeanLab/Verified/SteinerRank.lean) — Linear-subspace observation rank (`obsRank`), dimension submodularity (`rank_gain_mono`), and one-pass local-to-global lower bounds (`rank_bound`, `rank_family_bound`).
-
-## In-Progress Lemma Modules (`LeanLab/Lemmas/`)
-- [`LeanLab/Lemmas/ChainPotential.lean`](LeanLab/Lemmas/ChainPotential.lean) — Chain potential lower bound (`potential_le_cost`), computable `chainPotential`, and multi-target cost splitting (`split_potential_le_cost`).
-- [`LeanLab/Lemmas/HypergraphReductions.lean`](LeanLab/Lemmas/HypergraphReductions.lean) — MSO closure characterization, hub reduction (`|head| = 1`), and OPT-preserving tail binarization (`|tail| ≤ 2`).
-- [`LeanLab/Lemmas/XorFamily.lean`](LeanLab/Lemmas/XorFamily.lean) & [`LeanLab/Lemmas/XorCutLP.lean`](LeanLab/Lemmas/XorCutLP.lean) — Infinite $\mathbb F_2^d$ XOR hypergraph family showing `OPT = LB_rank = d` vs. `LP_cut = 2 - 2^(1-d) < 2`.
-- [`LeanLab/Lemmas/MandatoryPoset.lean`](LeanLab/Lemmas/MandatoryPoset.lean) — State-space upper bound $(n+1)^w$ under bounded mandatory-poset width $w$.
+- [`LeanLab/Verified/ChainPotential.lean`](LeanLab/Verified/ChainPotential.lean) — Chain potential lower bound (`potential_le_cost`), computable `chainPotential` convergence & bound (`chainLowerBound_le_cost`), and multi-target cost splitting (`split_potential_le_cost`).
+- [`LeanLab/Verified/HypergraphReductions.lean`](LeanLab/Verified/HypergraphReductions.lean) — MSO closure characterization (`reach_iff_forall_closed`), OPT-preserving hub reduction (`hubReduction_optimum_eq`, `|head| = 1`), and OPT-preserving tail binarization (`splitTailStep_optimum_eq`, `|tail| ≤ 2`).
+- [`LeanLab/Verified/MandatoryPoset.lean`](LeanLab/Verified/MandatoryPoset.lean) — Combinatorial reachable state-space upper bound `∏ (|C_i| + 1) ≤ (n + 1)^w` under bounded mandatory-poset width `w` (`card_reachableClosures_le_pow`).
+- [`LeanLab/Verified/XorFamily.lean`](LeanLab/Verified/XorFamily.lean) — Infinite $\mathbb F_2^d$ XOR hypergraph family showing `OPT = LB_rank = d` (`xor_optimum_eq`).
+- [`LeanLab/Verified/XorCutLP.lean`](LeanLab/Verified/XorCutLP.lean) — Exact full Cut-LP value `2 - 2^(1-d) < 2` (`xor_cutLP_feasible`, `xor_cutLP_lower`) and unbounded separation `OPT / LP_cut > d / 2 = Θ(log |V|)` (`xor_unbounded_gap`).
 
 ## Docs & Experiments
 - [`docs/DirectedSteiner.md`](docs/DirectedSteiner.md) — Mathematical formulation and Lean mapping

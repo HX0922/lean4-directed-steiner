@@ -1,8 +1,10 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Finset.Union
-import Mathlib.Logic.Relation
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Finset.Union
+public import Mathlib.Logic.Relation
 
 /-!
 # Directed Steiner connectivity with conjunctive tails
@@ -11,6 +13,8 @@ Each purchased hyperarc can fire once all its inputs are available. Outputs pers
 and may serve any number of terminals. The inductive semantics also works on an
 infinite vertex type, since the instance explicitly lists its finite data.
 -/
+
+@[expose] public section
 
 namespace LeanLab
 
@@ -152,7 +156,7 @@ private theorem Rooted.batch (h : I.Rooted G) {B : Finset E}
 variable (I F)
 
 /-- Forward chaining with fuel. Every nonstationary round adds at least one arc. -/
-private def scan : ℕ → Finset E → Finset E
+def scan : ℕ → Finset E → Finset E
   | 0, G => G
   | n + 1, G =>
     let K := F.filter (fun e => I.tail e ⊆ I.available G) ∪ G
