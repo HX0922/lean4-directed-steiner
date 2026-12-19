@@ -2,7 +2,7 @@
 
 Lean 4 (`v4.37.0`) + Mathlib4 formalization of the **Directed Steiner Hypertree (DSH)** problem (B-connectivity with shared hyperarc costs), certified lower bounds without enumerating exponential cuts, structural tractability, and unbounded separation from the full fractional Cut-LP.
 
-## Verified Modules (`LeanLab/Verified/`, 15 modules, 0 `sorry`, 0 warnings)
+## Verified Modules (`LeanLab/Verified/`, 16 modules, 0 `sorry`, 0 warnings)
 - [`LeanLab/Verified/DirectedSteiner.lean`](LeanLab/Verified/DirectedSteiner.lean) — B-reachability (`Reach`), cut equivalence (`connects_iff_coversCuts`), executable closure (`active`/`closure`), exact small-instance solver (`optimum`), and equivalence with rooted DSH (`optimum_eq_iff_dsh`).
 - [`LeanLab/Verified/SteinerSharing.lean`](LeanLab/Verified/SteinerSharing.lean) — Mandatory relation deletion criterion (`requires_iff`), joint state-table lower bounds (`Checks.bound`), shared-budget composition (`sum_bounds`), additive-vs-fractional cut bound, and a machine-checked 3-terminal gap (`LP = 3 < OPT = 4`).
 - [`LeanLab/Verified/SteinerRank.lean`](LeanLab/Verified/SteinerRank.lean) — Linear-subspace observation rank (`obsRank`), dimension submodularity (`rank_gain_mono`), and one-pass local-to-global lower bounds (`rank_bound`, `rank_family_bound`).
@@ -18,6 +18,7 @@ Lean 4 (`v4.37.0`) + Mathlib4 formalization of the **Directed Steiner Hypertree 
 - [`LeanLab/Verified/CutPacking.lean`](LeanLab/Verified/CutPacking.lean) — Sparse fractional B-cut packing soundness (`cutPacking_le_cost`, `checkPacking_sound`), exact nested packing ceiling (`nested_cutPacking_le_chainLowerBound`), and `chainLowerBound_le_fracCost`.
 - [`LeanLab/Verified/MandatoryPrice.lean`](LeanLab/Verified/MandatoryPrice.lean) — General monotone submodular / polymatroid lower bound (`polymatroid_le_cost`), mandatory-fact residual pricing (`bound_le_cost`), and exact iff characterization + recovery (`optimum_eq_floor_iff`, `solve_sound`).
 - [`LeanLab/Verified/AutomaticRank.lean`](LeanLab/Verified/AutomaticRank.lean) — Automatic binary rank lower bound from two same-order greedy completions (`bound_le_cost`, `candidate_optimal_iff`, `solve_sound`).
+- [`LeanLab/Verified/ReachSlice.lean`](LeanLab/Verified/ReachSlice.lean) — Forward-backward pruning preserves exact `OPT`, full fractional Cut-LP, and `LB_chain`, lifting pruned cut certificates and optimal solutions directly back to full hypergraphs (`ValidSlice.optimum_eq`, `ValidSlice.lift_packing`, `ValidSlice.certify`).
 
 ## Docs & Experiments
 - [`docs/DirectedSteiner.md`](docs/DirectedSteiner.md) — Mathematical formulation and Lean mapping
@@ -26,6 +27,8 @@ Lean 4 (`v4.37.0`) + Mathlib4 formalization of the **Directed Steiner Hypertree 
 - [`docs/experiments/2026-12-18-hyperpath-lp-screening.md`](docs/experiments/2026-12-18-hyperpath-lp-screening.md) — Empirical screening (`LB_chain` vs. layered LP vs. `OPT`)
 - [`docs/experiments/2026-12-19-shannon-ceiling.md`](docs/experiments/2026-12-19-shannon-ceiling.md) — Monotone submodular / Shannon LP ceiling vs. full Cut-LP and `LB_chain` on K&K-type and XOR benchmarks
 - [`docs/experiments/2026-12-19-cut-packing.md`](docs/experiments/2026-12-19-cut-packing.md) — Non-nested dual-ascent cut packing, mandatory pricing, automatic binary rank, and Lean-checked certificates
+- [`docs/experiments/2026-12-19-real-networks.md`](docs/experiments/2026-12-19-real-networks.md) — Full benchmark on 4,834 real NCI-PID + Reactome signaling pathways (100% zero-gap exact OPT certification in 3.3s, no ILP)
+- [`docs/experiments/2026-12-19-reach-slice.md`](docs/experiments/2026-12-19-reach-slice.md) — Full-graph lifting of pruned certificates on NCI-PID & Reactome pathways
 - [`docs/references/README.md`](docs/references/README.md) — Reference index (PDFs omitted)
 
 ## Verification

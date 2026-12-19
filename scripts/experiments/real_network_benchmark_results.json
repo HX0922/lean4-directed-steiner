@@ -1,0 +1,1179 @@
+{
+  "generated_by": "scripts/experiments/real_network_benchmark.py",
+  "protocol": {
+    "instance": "single-target doubly-reachable subgraph: forward-reachable hyperedges whose head reaches the target through forward-reachable hyperedges (backward BFS restricted to forward-reachable edges)",
+    "source_set": "original in-degree-0 sources present in the subgraph",
+    "costs": "original unit weights",
+    "lb_chain": "threshold / chain potential lower bound (nested cuts)",
+    "lb_pack": "best checked packing among chain, simultaneous, far, near, first",
+    "ub": "minimum cost feasible witness from trim over all candidate packs",
+    "certified": "lb_pack == ub (zero integrality gap, exact OPT)",
+    "residual": "base gaps are re-solved with a fractional simultaneous ascent over multiple blocking orders per round (seeds 0,1,2; 8 extra orders) plus trim; unresolved cases fall back to K&K cut-covering ILP (SciPy/HiGHS) and optional exact cut-LP separation MILP"
+  },
+  "elapsed_seconds": 3.34,
+  "workers": 16,
+  "datasets": {
+    "nci_pid": {
+      "totals": {
+        "targets": 2175,
+        "infeasible_or_unreachable": 0,
+        "sum_dr_edges": 1035984,
+        "sum_dr_vertices": 1107202,
+        "sum_lb_chain": 6512,
+        "sum_lb_pack": 7593,
+        "sum_ub": 7598,
+        "pack_certified_exact": 2170,
+        "base_residual_gap": 5,
+        "enhanced_certified_exact": 2175,
+        "residual_after_enhanced": 0,
+        "pack_strictly_above_chain": 471,
+        "enhanced_strictly_above_chain": 471,
+        "pack_total_gain_over_chain": 1081,
+        "pack_max_gain_over_chain": 15,
+        "avg_cuts_best_packing": 3.491,
+        "max_cuts_best_packing": 32,
+        "avg_seconds": 0.0197,
+        "total_seconds": 42.9,
+        "rule_attains_best": {
+          "chain": 1704,
+          "simultaneous": 2160,
+          "far": 2169,
+          "near": 2164,
+          "first": 2160
+        },
+        "rule_strictly_improves_prefix": {
+          "chain": 2175,
+          "simultaneous": 471,
+          "far": 14,
+          "near": 0,
+          "first": 0
+        },
+        "chain_equals_opt": 1704,
+        "pack_equals_opt": 2174,
+        "known_opt": 2175,
+        "chain_total_shortfall_vs_opt": 1082,
+        "pack_total_shortfall_vs_opt": 1,
+        "sum_opt": 7594,
+        "avg_ratio_lb_chain_over_opt": 0.938,
+        "avg_ratio_lb_pack_over_opt": 0.9999,
+        "min_ratio_lb_chain_over_opt": 0.3333,
+        "min_ratio_lb_pack_over_opt": 0.8571,
+        "max_ratio_improvement_pack_over_chain": 0.6667,
+        "residual_causes": {
+          "base_trim_witness_above_OPT": 4,
+          "base_packing_below_OPT": 1
+        }
+      },
+      "buckets": [
+        {
+          "bucket": "1",
+          "range": [
+            1,
+            1
+          ],
+          "count": 504,
+          "sum_dr_edges": 504,
+          "pack_certified_exact": 504,
+          "enhanced_certified_exact": 504,
+          "residual_after_enhanced": 0,
+          "pack_strictly_above_chain": 0,
+          "chain_equals_opt": 504,
+          "pack_equals_opt": 504,
+          "avg_ratio_lb_chain_over_opt": 1.0,
+          "avg_ratio_lb_pack_over_opt": 1.0,
+          "avg_cuts": 1.0,
+          "max_cuts": 1
+        },
+        {
+          "bucket": "2-5",
+          "range": [
+            2,
+            5
+          ],
+          "count": 598,
+          "sum_dr_edges": 1791,
+          "pack_certified_exact": 598,
+          "enhanced_certified_exact": 598,
+          "residual_after_enhanced": 0,
+          "pack_strictly_above_chain": 25,
+          "chain_equals_opt": 573,
+          "pack_equals_opt": 598,
+          "avg_ratio_lb_chain_over_opt": 0.988,
+          "avg_ratio_lb_pack_over_opt": 1.0,
+          "avg_cuts": 2.4548,
+          "max_cuts": 5
+        },
+        {
+          "bucket": "6-10",
+          "range": [
+            6,
+            10
+          ],
+          "count": 138,
+          "sum_dr_edges": 1079,
+          "pack_certified_exact": 138,
+          "enhanced_certified_exact": 138,
+          "residual_after_enhanced": 0,
+          "pack_strictly_above_chain": 35,
+          "chain_equals_opt": 103,
+          "pack_equals_opt": 138,
+          "avg_ratio_lb_chain_over_opt": 0.9305,
+          "avg_ratio_lb_pack_over_opt": 1.0,
+          "avg_cuts": 3.9783,
+          "max_cuts": 9
+        },
+        {
+          "bucket": "11-50",
+          "range": [
+            11,
+            50
+          ],
+          "count": 164,
+          "sum_dr_edges": 3608,
+          "pack_certified_exact": 164,
+          "enhanced_certified_exact": 164,
+          "residual_after_enhanced": 0,
+          "pack_strictly_above_chain": 40,
+          "chain_equals_opt": 124,
+          "pack_equals_opt": 164,
+          "avg_ratio_lb_chain_over_opt": 0.9342,
+          "avg_ratio_lb_pack_over_opt": 1.0,
+          "avg_cuts": 4.8293,
+          "max_cuts": 14
+        },
+        {
+          "bucket": "51-500",
+          "range": [
+            51,
+            500
+          ],
+          "count": 65,
+          "sum_dr_edges": 7926,
+          "pack_certified_exact": 65,
+          "enhanced_certified_exact": 65,
+          "residual_after_enhanced": 0,
+          "pack_strictly_above_chain": 28,
+          "chain_equals_opt": 37,
+          "pack_equals_opt": 65,
+          "avg_ratio_lb_chain_over_opt": 0.8673,
+          "avg_ratio_lb_pack_over_opt": 1.0,
+          "avg_cuts": 4.7231,
+          "max_cuts": 11
+        },
+        {
+          "bucket": "501-1500",
+          "range": [
+            501,
+            1500
+          ],
+          "count": 695,
+          "sum_dr_edges": 1004244,
+          "pack_certified_exact": 690,
+          "enhanced_certified_exact": 695,
+          "residual_after_enhanced": 0,
+          "pack_strictly_above_chain": 339,
+          "chain_equals_opt": 356,
+          "pack_equals_opt": 694,
+          "avg_ratio_lb_chain_over_opt": 0.8593,
+          "avg_ratio_lb_pack_over_opt": 0.9998,
+          "avg_cuts": 5.6561,
+          "max_cuts": 32
+        },
+        {
+          "bucket": "1501+",
+          "range": [
+            1501,
+            null
+          ],
+          "count": 11,
+          "sum_dr_edges": 16832,
+          "pack_certified_exact": 11,
+          "enhanced_certified_exact": 11,
+          "residual_after_enhanced": 0,
+          "pack_strictly_above_chain": 4,
+          "chain_equals_opt": 7,
+          "pack_equals_opt": 11,
+          "avg_ratio_lb_chain_over_opt": 0.9205,
+          "avg_ratio_lb_pack_over_opt": 1.0,
+          "avg_cuts": 3.8182,
+          "max_cuts": 12
+        }
+      ],
+      "residual_instances": [
+        {
+          "dataset": "nci_pid",
+          "target": 5348,
+          "dr_edges": 1456,
+          "dr_vertices": 1555,
+          "lb_chain": 6,
+          "base_lb_pack": 11,
+          "base_ub": 12,
+          "base_cuts": 11,
+          "base_rule": "simultaneous",
+          "enhanced_lb": 11,
+          "enhanced_ub": 11,
+          "enhanced_cuts": 16,
+          "enhanced_seed": 0,
+          "enhanced_n_orders": 8,
+          "enhanced_certified": true,
+          "final_opt": 11,
+          "resolved_by": "multi_cut_packing",
+          "cause": "base_trim_witness_above_OPT",
+          "ilp_opt": null
+        },
+        {
+          "dataset": "nci_pid",
+          "target": 5525,
+          "dr_edges": 1446,
+          "dr_vertices": 1543,
+          "lb_chain": 5,
+          "base_lb_pack": 6,
+          "base_ub": 7,
+          "base_cuts": 6,
+          "base_rule": "simultaneous",
+          "enhanced_lb": 7,
+          "enhanced_ub": 7,
+          "enhanced_cuts": 11,
+          "enhanced_seed": 0,
+          "enhanced_n_orders": 8,
+          "enhanced_certified": true,
+          "final_opt": 7,
+          "resolved_by": "multi_cut_packing",
+          "cause": "base_packing_below_OPT",
+          "ilp_opt": null
+        },
+        {
+          "dataset": "nci_pid",
+          "target": 6582,
+          "dr_edges": 1440,
+          "dr_vertices": 1531,
+          "lb_chain": 5,
+          "base_lb_pack": 7,
+          "base_ub": 8,
+          "base_cuts": 7,
+          "base_rule": "simultaneous",
+          "enhanced_lb": 7,
+          "enhanced_ub": 7,
+          "enhanced_cuts": 9,
+          "enhanced_seed": 0,
+          "enhanced_n_orders": 8,
+          "enhanced_certified": true,
+          "final_opt": 7,
+          "resolved_by": "multi_cut_packing",
+          "cause": "base_trim_witness_above_OPT",
+          "ilp_opt": null
+        },
+        {
+          "dataset": "nci_pid",
+          "target": 6893,
+          "dr_edges": 1442,
+          "dr_vertices": 1532,
+          "lb_chain": 5,
+          "base_lb_pack": 5,
+          "base_ub": 6,
+          "base_cuts": 5,
+          "base_rule": "chain",
+          "enhanced_lb": 5,
+          "enhanced_ub": 5,
+          "enhanced_cuts": 6,
+          "enhanced_seed": 0,
+          "enhanced_n_orders": 8,
+          "enhanced_certified": true,
+          "final_opt": 5,
+          "resolved_by": "multi_cut_packing",
+          "cause": "base_trim_witness_above_OPT",
+          "ilp_opt": null
+        },
+        {
+          "dataset": "nci_pid",
+          "target": 7692,
+          "dr_edges": 1438,
+          "dr_vertices": 1527,
+          "lb_chain": 3,
+          "base_lb_pack": 4,
+          "base_ub": 5,
+          "base_cuts": 4,
+          "base_rule": "simultaneous",
+          "enhanced_lb": 4,
+          "enhanced_ub": 4,
+          "enhanced_cuts": 5,
+          "enhanced_seed": 0,
+          "enhanced_n_orders": 8,
+          "enhanced_certified": true,
+          "final_opt": 4,
+          "resolved_by": "multi_cut_packing",
+          "cause": "base_trim_witness_above_OPT",
+          "ilp_opt": null
+        }
+      ],
+      "examples_gain_over_chain": [
+        {
+          "dataset": "nci_pid",
+          "target": 3365,
+          "dr_vertices": 1540,
+          "dr_edges": 1445,
+          "lb_chain": 17,
+          "lb_pack": 32,
+          "ub": 32,
+          "cuts": 32,
+          "rule": "far",
+          "candidates": {
+            "chain": {
+              "lower": 17,
+              "cuts": 17
+            },
+            "simultaneous": {
+              "lower": 30,
+              "cuts": 30
+            },
+            "far": {
+              "lower": 32,
+              "cuts": 32
+            },
+            "near": {
+              "lower": 31,
+              "cuts": 31
+            },
+            "first": {
+              "lower": 30,
+              "cuts": 30
+            }
+          }
+        },
+        {
+          "dataset": "nci_pid",
+          "target": 4995,
+          "dr_vertices": 1538,
+          "dr_edges": 1443,
+          "lb_chain": 16,
+          "lb_pack": 29,
+          "ub": 29,
+          "cuts": 29,
+          "rule": "far",
+          "candidates": {
+            "chain": {
+              "lower": 16,
+              "cuts": 16
+            },
+            "simultaneous": {
+              "lower": 28,
+              "cuts": 28
+            },
+            "far": {
+              "lower": 29,
+              "cuts": 29
+            },
+            "near": {
+              "lower": 28,
+              "cuts": 28
+            },
+            "first": {
+              "lower": 28,
+              "cuts": 28
+            }
+          }
+        },
+        {
+          "dataset": "nci_pid",
+          "target": 7070,
+          "dr_vertices": 1535,
+          "dr_edges": 1443,
+          "lb_chain": 10,
+          "lb_pack": 22,
+          "ub": 22,
+          "cuts": 22,
+          "rule": "simultaneous",
+          "candidates": {
+            "chain": {
+              "lower": 10,
+              "cuts": 10
+            },
+            "simultaneous": {
+              "lower": 22,
+              "cuts": 22
+            },
+            "far": {
+              "lower": 22,
+              "cuts": 22
+            },
+            "near": {
+              "lower": 22,
+              "cuts": 22
+            },
+            "first": {
+              "lower": 22,
+              "cuts": 22
+            }
+          }
+        },
+        {
+          "dataset": "nci_pid",
+          "target": 3559,
+          "dr_vertices": 1526,
+          "dr_edges": 1438,
+          "lb_chain": 7,
+          "lb_pack": 18,
+          "ub": 18,
+          "cuts": 18,
+          "rule": "far",
+          "candidates": {
+            "chain": {
+              "lower": 7,
+              "cuts": 7
+            },
+            "simultaneous": {
+              "lower": 16,
+              "cuts": 16
+            },
+            "far": {
+              "lower": 18,
+              "cuts": 18
+            },
+            "near": {
+              "lower": 17,
+              "cuts": 17
+            },
+            "first": {
+              "lower": 16,
+              "cuts": 16
+            }
+          }
+        },
+        {
+          "dataset": "nci_pid",
+          "target": 8040,
+          "dr_vertices": 1528,
+          "dr_edges": 1441,
+          "lb_chain": 9,
+          "lb_pack": 18,
+          "ub": 18,
+          "cuts": 18,
+          "rule": "simultaneous",
+          "candidates": {
+            "chain": {
+              "lower": 9,
+              "cuts": 9
+            },
+            "simultaneous": {
+              "lower": 18,
+              "cuts": 18
+            },
+            "far": {
+              "lower": 18,
+              "cuts": 18
+            },
+            "near": {
+              "lower": 18,
+              "cuts": 18
+            },
+            "first": {
+              "lower": 18,
+              "cuts": 18
+            }
+          }
+        },
+        {
+          "dataset": "nci_pid",
+          "target": 4678,
+          "dr_vertices": 1526,
+          "dr_edges": 1438,
+          "lb_chain": 7,
+          "lb_pack": 16,
+          "ub": 16,
+          "cuts": 16,
+          "rule": "simultaneous",
+          "candidates": {
+            "chain": {
+              "lower": 7,
+              "cuts": 7
+            },
+            "simultaneous": {
+              "lower": 16,
+              "cuts": 16
+            },
+            "far": {
+              "lower": 16,
+              "cuts": 16
+            },
+            "near": {
+              "lower": 16,
+              "cuts": 16
+            },
+            "first": {
+              "lower": 16,
+              "cuts": 16
+            }
+          }
+        },
+        {
+          "dataset": "nci_pid",
+          "target": 4017,
+          "dr_vertices": 1526,
+          "dr_edges": 1438,
+          "lb_chain": 6,
+          "lb_pack": 14,
+          "ub": 14,
+          "cuts": 14,
+          "rule": "simultaneous",
+          "candidates": {
+            "chain": {
+              "lower": 6,
+              "cuts": 6
+            },
+            "simultaneous": {
+              "lower": 14,
+              "cuts": 14
+            },
+            "far": {
+              "lower": 14,
+              "cuts": 14
+            },
+            "near": {
+              "lower": 14,
+              "cuts": 14
+            },
+            "first": {
+              "lower": 14,
+              "cuts": 14
+            }
+          }
+        },
+        {
+          "dataset": "nci_pid",
+          "target": 4711,
+          "dr_vertices": 1526,
+          "dr_edges": 1438,
+          "lb_chain": 8,
+          "lb_pack": 16,
+          "ub": 16,
+          "cuts": 16,
+          "rule": "simultaneous",
+          "candidates": {
+            "chain": {
+              "lower": 8,
+              "cuts": 8
+            },
+            "simultaneous": {
+              "lower": 16,
+              "cuts": 16
+            },
+            "far": {
+              "lower": 16,
+              "cuts": 16
+            },
+            "near": {
+              "lower": 16,
+              "cuts": 16
+            },
+            "first": {
+              "lower": 16,
+              "cuts": 16
+            }
+          }
+        },
+        {
+          "dataset": "nci_pid",
+          "target": 5740,
+          "dr_vertices": 1527,
+          "dr_edges": 1438,
+          "lb_chain": 8,
+          "lb_pack": 16,
+          "ub": 16,
+          "cuts": 16,
+          "rule": "simultaneous",
+          "candidates": {
+            "chain": {
+              "lower": 8,
+              "cuts": 8
+            },
+            "simultaneous": {
+              "lower": 16,
+              "cuts": 16
+            },
+            "far": {
+              "lower": 16,
+              "cuts": 16
+            },
+            "near": {
+              "lower": 16,
+              "cuts": 16
+            },
+            "first": {
+              "lower": 16,
+              "cuts": 16
+            }
+          }
+        },
+        {
+          "dataset": "nci_pid",
+          "target": 7021,
+          "dr_vertices": 1540,
+          "dr_edges": 1448,
+          "lb_chain": 8,
+          "lb_pack": 15,
+          "ub": 15,
+          "cuts": 15,
+          "rule": "simultaneous",
+          "candidates": {
+            "chain": {
+              "lower": 8,
+              "cuts": 8
+            },
+            "simultaneous": {
+              "lower": 15,
+              "cuts": 15
+            },
+            "far": {
+              "lower": 15,
+              "cuts": 15
+            },
+            "near": {
+              "lower": 15,
+              "cuts": 15
+            },
+            "first": {
+              "lower": 15,
+              "cuts": 15
+            }
+          }
+        }
+      ],
+      "metadata_dr_edges": {
+        "compared": 2175,
+        "differ_from_extracted": 882,
+        "note": "instances.json used backward closure over all hyperedges; this benchmark restricts backward reachability to forward-reachable hyperedges (matches the lead smoke table)."
+      }
+    },
+    "reactome": {
+      "totals": {
+        "targets": 2659,
+        "infeasible_or_unreachable": 0,
+        "sum_dr_edges": 139933,
+        "sum_dr_vertices": 274620,
+        "sum_lb_chain": 5697,
+        "sum_lb_pack": 5976,
+        "sum_ub": 5976,
+        "pack_certified_exact": 2659,
+        "base_residual_gap": 0,
+        "enhanced_certified_exact": 2659,
+        "residual_after_enhanced": 0,
+        "pack_strictly_above_chain": 179,
+        "enhanced_strictly_above_chain": 179,
+        "pack_total_gain_over_chain": 279,
+        "pack_max_gain_over_chain": 6,
+        "avg_cuts_best_packing": 2.2475,
+        "max_cuts_best_packing": 16,
+        "avg_seconds": 0.0034,
+        "total_seconds": 9.09,
+        "rule_attains_best": {
+          "chain": 2480,
+          "simultaneous": 2657,
+          "far": 2659,
+          "near": 2649,
+          "first": 2657
+        },
+        "rule_strictly_improves_prefix": {
+          "chain": 2659,
+          "simultaneous": 177,
+          "far": 2,
+          "near": 0,
+          "first": 0
+        },
+        "chain_equals_opt": 2480,
+        "pack_equals_opt": 2659,
+        "known_opt": 2659,
+        "chain_total_shortfall_vs_opt": 279,
+        "pack_total_shortfall_vs_opt": 0,
+        "sum_opt": 5976,
+        "avg_ratio_lb_chain_over_opt": 0.9823,
+        "avg_ratio_lb_pack_over_opt": 1.0,
+        "min_ratio_lb_chain_over_opt": 0.4,
+        "min_ratio_lb_pack_over_opt": 1.0,
+        "max_ratio_improvement_pack_over_chain": 0.6,
+        "residual_causes": {}
+      },
+      "buckets": [
+        {
+          "bucket": "1",
+          "range": [
+            1,
+            1
+          ],
+          "count": 1333,
+          "sum_dr_edges": 1333,
+          "pack_certified_exact": 1333,
+          "enhanced_certified_exact": 1333,
+          "residual_after_enhanced": 0,
+          "pack_strictly_above_chain": 0,
+          "chain_equals_opt": 1333,
+          "pack_equals_opt": 1333,
+          "avg_ratio_lb_chain_over_opt": 1.0,
+          "avg_ratio_lb_pack_over_opt": 1.0,
+          "avg_cuts": 1.0,
+          "max_cuts": 1
+        },
+        {
+          "bucket": "2-5",
+          "range": [
+            2,
+            5
+          ],
+          "count": 718,
+          "sum_dr_edges": 2060,
+          "pack_certified_exact": 718,
+          "enhanced_certified_exact": 718,
+          "residual_after_enhanced": 0,
+          "pack_strictly_above_chain": 35,
+          "chain_equals_opt": 683,
+          "pack_equals_opt": 718,
+          "avg_ratio_lb_chain_over_opt": 0.9851,
+          "avg_ratio_lb_pack_over_opt": 1.0,
+          "avg_cuts": 2.6741,
+          "max_cuts": 5
+        },
+        {
+          "bucket": "6-10",
+          "range": [
+            6,
+            10
+          ],
+          "count": 215,
+          "sum_dr_edges": 1568,
+          "pack_certified_exact": 215,
+          "enhanced_certified_exact": 215,
+          "residual_after_enhanced": 0,
+          "pack_strictly_above_chain": 32,
+          "chain_equals_opt": 183,
+          "pack_equals_opt": 215,
+          "avg_ratio_lb_chain_over_opt": 0.9653,
+          "avg_ratio_lb_pack_over_opt": 1.0,
+          "avg_cuts": 5.186,
+          "max_cuts": 9
+        },
+        {
+          "bucket": "11-50",
+          "range": [
+            11,
+            50
+          ],
+          "count": 58,
+          "sum_dr_edges": 986,
+          "pack_certified_exact": 58,
+          "enhanced_certified_exact": 58,
+          "residual_after_enhanced": 0,
+          "pack_strictly_above_chain": 16,
+          "chain_equals_opt": 42,
+          "pack_equals_opt": 58,
+          "avg_ratio_lb_chain_over_opt": 0.9242,
+          "avg_ratio_lb_pack_over_opt": 1.0,
+          "avg_cuts": 5.6552,
+          "max_cuts": 16
+        },
+        {
+          "bucket": "51-500",
+          "range": [
+            51,
+            500
+          ],
+          "count": 335,
+          "sum_dr_edges": 133986,
+          "pack_certified_exact": 335,
+          "enhanced_certified_exact": 335,
+          "residual_after_enhanced": 0,
+          "pack_strictly_above_chain": 96,
+          "chain_equals_opt": 239,
+          "pack_equals_opt": 335,
+          "avg_ratio_lb_chain_over_opt": 0.927,
+          "avg_ratio_lb_pack_over_opt": 1.0,
+          "avg_cuts": 3.8209,
+          "max_cuts": 13
+        }
+      ],
+      "residual_instances": [],
+      "examples_gain_over_chain": [
+        {
+          "dataset": "reactome",
+          "target": 4872,
+          "dr_vertices": 34,
+          "dr_edges": 16,
+          "lb_chain": 10,
+          "lb_pack": 16,
+          "ub": 16,
+          "cuts": 16,
+          "rule": "simultaneous",
+          "candidates": {
+            "chain": {
+              "lower": 10,
+              "cuts": 10
+            },
+            "simultaneous": {
+              "lower": 16,
+              "cuts": 16
+            },
+            "far": {
+              "lower": 16,
+              "cuts": 16
+            },
+            "near": {
+              "lower": 16,
+              "cuts": 16
+            },
+            "first": {
+              "lower": 16,
+              "cuts": 16
+            }
+          }
+        },
+        {
+          "dataset": "reactome",
+          "target": 4830,
+          "dr_vertices": 796,
+          "dr_edges": 413,
+          "lb_chain": 7,
+          "lb_pack": 12,
+          "ub": 12,
+          "cuts": 12,
+          "rule": "simultaneous",
+          "candidates": {
+            "chain": {
+              "lower": 7,
+              "cuts": 7
+            },
+            "simultaneous": {
+              "lower": 12,
+              "cuts": 12
+            },
+            "far": {
+              "lower": 12,
+              "cuts": 12
+            },
+            "near": {
+              "lower": 12,
+              "cuts": 12
+            },
+            "first": {
+              "lower": 12,
+              "cuts": 12
+            }
+          }
+        },
+        {
+          "dataset": "reactome",
+          "target": 18118,
+          "dr_vertices": 767,
+          "dr_edges": 398,
+          "lb_chain": 4,
+          "lb_pack": 9,
+          "ub": 9,
+          "cuts": 9,
+          "rule": "simultaneous",
+          "candidates": {
+            "chain": {
+              "lower": 4,
+              "cuts": 4
+            },
+            "simultaneous": {
+              "lower": 9,
+              "cuts": 9
+            },
+            "far": {
+              "lower": 9,
+              "cuts": 9
+            },
+            "near": {
+              "lower": 9,
+              "cuts": 9
+            },
+            "first": {
+              "lower": 9,
+              "cuts": 9
+            }
+          }
+        },
+        {
+          "dataset": "reactome",
+          "target": 5427,
+          "dr_vertices": 34,
+          "dr_edges": 17,
+          "lb_chain": 11,
+          "lb_pack": 16,
+          "ub": 16,
+          "cuts": 16,
+          "rule": "simultaneous",
+          "candidates": {
+            "chain": {
+              "lower": 11,
+              "cuts": 11
+            },
+            "simultaneous": {
+              "lower": 16,
+              "cuts": 16
+            },
+            "far": {
+              "lower": 16,
+              "cuts": 16
+            },
+            "near": {
+              "lower": 16,
+              "cuts": 16
+            },
+            "first": {
+              "lower": 16,
+              "cuts": 16
+            }
+          }
+        },
+        {
+          "dataset": "reactome",
+          "target": 338,
+          "dr_vertices": 830,
+          "dr_edges": 431,
+          "lb_chain": 7,
+          "lb_pack": 11,
+          "ub": 11,
+          "cuts": 11,
+          "rule": "simultaneous",
+          "candidates": {
+            "chain": {
+              "lower": 7,
+              "cuts": 7
+            },
+            "simultaneous": {
+              "lower": 11,
+              "cuts": 11
+            },
+            "far": {
+              "lower": 11,
+              "cuts": 11
+            },
+            "near": {
+              "lower": 11,
+              "cuts": 11
+            },
+            "first": {
+              "lower": 11,
+              "cuts": 11
+            }
+          }
+        },
+        {
+          "dataset": "reactome",
+          "target": 16403,
+          "dr_vertices": 782,
+          "dr_edges": 406,
+          "lb_chain": 6,
+          "lb_pack": 10,
+          "ub": 10,
+          "cuts": 10,
+          "rule": "simultaneous",
+          "candidates": {
+            "chain": {
+              "lower": 6,
+              "cuts": 6
+            },
+            "simultaneous": {
+              "lower": 10,
+              "cuts": 10
+            },
+            "far": {
+              "lower": 10,
+              "cuts": 10
+            },
+            "near": {
+              "lower": 10,
+              "cuts": 10
+            },
+            "first": {
+              "lower": 10,
+              "cuts": 10
+            }
+          }
+        },
+        {
+          "dataset": "reactome",
+          "target": 15656,
+          "dr_vertices": 28,
+          "dr_edges": 12,
+          "lb_chain": 8,
+          "lb_pack": 12,
+          "ub": 12,
+          "cuts": 12,
+          "rule": "simultaneous",
+          "candidates": {
+            "chain": {
+              "lower": 8,
+              "cuts": 8
+            },
+            "simultaneous": {
+              "lower": 12,
+              "cuts": 12
+            },
+            "far": {
+              "lower": 12,
+              "cuts": 12
+            },
+            "near": {
+              "lower": 12,
+              "cuts": 12
+            },
+            "first": {
+              "lower": 12,
+              "cuts": 12
+            }
+          }
+        },
+        {
+          "dataset": "reactome",
+          "target": 8111,
+          "dr_vertices": 820,
+          "dr_edges": 426,
+          "lb_chain": 5,
+          "lb_pack": 8,
+          "ub": 8,
+          "cuts": 8,
+          "rule": "simultaneous",
+          "candidates": {
+            "chain": {
+              "lower": 5,
+              "cuts": 5
+            },
+            "simultaneous": {
+              "lower": 8,
+              "cuts": 8
+            },
+            "far": {
+              "lower": 8,
+              "cuts": 8
+            },
+            "near": {
+              "lower": 8,
+              "cuts": 8
+            },
+            "first": {
+              "lower": 8,
+              "cuts": 8
+            }
+          }
+        },
+        {
+          "dataset": "reactome",
+          "target": 13374,
+          "dr_vertices": 797,
+          "dr_edges": 415,
+          "lb_chain": 3,
+          "lb_pack": 6,
+          "ub": 6,
+          "cuts": 6,
+          "rule": "simultaneous",
+          "candidates": {
+            "chain": {
+              "lower": 3,
+              "cuts": 3
+            },
+            "simultaneous": {
+              "lower": 6,
+              "cuts": 6
+            },
+            "far": {
+              "lower": 6,
+              "cuts": 6
+            },
+            "near": {
+              "lower": 6,
+              "cuts": 6
+            },
+            "first": {
+              "lower": 6,
+              "cuts": 6
+            }
+          }
+        },
+        {
+          "dataset": "reactome",
+          "target": 5670,
+          "dr_vertices": 774,
+          "dr_edges": 402,
+          "lb_chain": 7,
+          "lb_pack": 10,
+          "ub": 10,
+          "cuts": 10,
+          "rule": "simultaneous",
+          "candidates": {
+            "chain": {
+              "lower": 7,
+              "cuts": 7
+            },
+            "simultaneous": {
+              "lower": 10,
+              "cuts": 10
+            },
+            "far": {
+              "lower": 10,
+              "cuts": 10
+            },
+            "near": {
+              "lower": 9,
+              "cuts": 9
+            },
+            "first": {
+              "lower": 10,
+              "cuts": 10
+            }
+          }
+        }
+      ],
+      "metadata_dr_edges": {
+        "compared": 2659,
+        "differ_from_extracted": 642,
+        "note": "instances.json used backward closure over all hyperedges; this benchmark restricts backward reachability to forward-reachable hyperedges (matches the lead smoke table)."
+      }
+    }
+  },
+  "lean_certificates": {
+    "path": ".lake/real_network_certificates.lean",
+    "certificates": [
+      {
+        "dataset": "nci_pid",
+        "target": 236,
+        "dr_vertices": 67,
+        "dr_edges": 34,
+        "lb_chain": 7,
+        "lb_pack": 10,
+        "ub": 10,
+        "cuts": 10,
+        "rule": "simultaneous",
+        "namespace": "RealNetwork_nci_pid_236"
+      },
+      {
+        "dataset": "nci_pid",
+        "target": 1949,
+        "dr_vertices": 70,
+        "dr_edges": 36,
+        "lb_chain": 7,
+        "lb_pack": 12,
+        "ub": 12,
+        "cuts": 12,
+        "rule": "simultaneous",
+        "namespace": "RealNetwork_nci_pid_1949"
+      },
+      {
+        "dataset": "reactome",
+        "target": 4872,
+        "dr_vertices": 34,
+        "dr_edges": 16,
+        "lb_chain": 10,
+        "lb_pack": 16,
+        "ub": 16,
+        "cuts": 16,
+        "rule": "simultaneous",
+        "namespace": "RealNetwork_reactome_4872"
+      }
+    ],
+    "check": {
+      "returncode": 0,
+      "stdout": "'RealNetwork_nci_pid_236.certified' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RealNetwork_nci_pid_1949.certified' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RealNetwork_reactome_4872.certified' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": "",
+      "command": "lake env lean .lake/real_network_certificates.lean"
+    }
+  }
+}

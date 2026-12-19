@@ -57,6 +57,10 @@ import LeanLab
 #print axioms LeanLab.DirectedSteiner.MandatoryPrice.solve_sound
 #print axioms LeanLab.DirectedSteiner.AutomaticRank.bound_le_cost
 #print axioms LeanLab.DirectedSteiner.AutomaticRank.solve_sound
+#print axioms LeanLab.DirectedSteiner.ValidSlice.optimum_eq
+#print axioms LeanLab.DirectedSteiner.ValidSlice.lift_packing
+#print axioms LeanLab.DirectedSteiner.ValidSlice.certify
+#print axioms LeanLab.DirectedSteiner.ValidSlice.chainLowerBound_eq
 LEAN
 AXIOM_OUT="$(lake env lean "$TMP_CHECK" 2>&1)"
 echo "$AXIOM_OUT"

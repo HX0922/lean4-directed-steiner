@@ -16,3 +16,4 @@ public import LeanLab.Verified.XorAcyclicPositive
 public import LeanLab.Verified.CutPacking
 public import LeanLab.Verified.MandatoryPrice
 public import LeanLab.Verified.AutomaticRank
+public import LeanLab.Verified.ReachSlice
