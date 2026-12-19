@@ -1,0 +1,362 @@
+{
+  "generated_by": "scripts/experiments/random_weight_split_audit.py",
+  "method": "mandatory edges = single-edge deletions that disconnect the target; deletion-mask recurrence identical to real_network_audit.py (astra).  A target is mandatory_sufficient when its forced set alone reaches it.",
+  "selection_counts": {
+    "nci_pid": {
+      "chain_failing": 471,
+      "mandatory_suffices": 53,
+      "mandatory_insufficient": 418
+    },
+    "reactome": {
+      "chain_failing": 179,
+      "mandatory_suffices": 65,
+      "mandatory_insufficient": 114
+    },
+    "all": {
+      "chain_failing": 650,
+      "mandatory_suffices": 118,
+      "mandatory_insufficient": 532
+    }
+  },
+  "selection_cross_tab": {
+    "mandatory_suffices": {
+      "instances": 118,
+      "rows": 1416,
+      "base_strict_certified": 1416,
+      "base_gap_rows": 0,
+      "base_gap_rate": 0.0,
+      "pool_exact": 0,
+      "exact_lp_ilp": 0,
+      "certified": 1416,
+      "unresolved": 0,
+      "by_scenario": {
+        "uniform10:seed0": {
+          "base_strict_certified": 118,
+          "base_gap_rows": 0,
+          "pool_exact": 0,
+          "exact_lp_ilp": 0,
+          "certified": 118
+        },
+        "uniform10:seed1": {
+          "base_strict_certified": 118,
+          "base_gap_rows": 0,
+          "pool_exact": 0,
+          "exact_lp_ilp": 0,
+          "certified": 118
+        },
+        "uniform10:seed2": {
+          "base_strict_certified": 118,
+          "base_gap_rows": 0,
+          "pool_exact": 0,
+          "exact_lp_ilp": 0,
+          "certified": 118
+        },
+        "uniform1000:seed0": {
+          "base_strict_certified": 118,
+          "base_gap_rows": 0,
+          "pool_exact": 0,
+          "exact_lp_ilp": 0,
+          "certified": 118
+        },
+        "uniform1000:seed1": {
+          "base_strict_certified": 118,
+          "base_gap_rows": 0,
+          "pool_exact": 0,
+          "exact_lp_ilp": 0,
+          "certified": 118
+        },
+        "uniform1000:seed2": {
+          "base_strict_certified": 118,
+          "base_gap_rows": 0,
+          "pool_exact": 0,
+          "exact_lp_ilp": 0,
+          "certified": 118
+        },
+        "lognormal1:seed0": {
+          "base_strict_certified": 118,
+          "base_gap_rows": 0,
+          "pool_exact": 0,
+          "exact_lp_ilp": 0,
+          "certified": 118
+        },
+        "lognormal1:seed1": {
+          "base_strict_certified": 118,
+          "base_gap_rows": 0,
+          "pool_exact": 0,
+          "exact_lp_ilp": 0,
+          "certified": 118
+        },
+        "lognormal1:seed2": {
+          "base_strict_certified": 118,
+          "base_gap_rows": 0,
+          "pool_exact": 0,
+          "exact_lp_ilp": 0,
+          "certified": 118
+        },
+        "lognormal2:seed0": {
+          "base_strict_certified": 118,
+          "base_gap_rows": 0,
+          "pool_exact": 0,
+          "exact_lp_ilp": 0,
+          "certified": 118
+        },
+        "lognormal2:seed1": {
+          "base_strict_certified": 118,
+          "base_gap_rows": 0,
+          "pool_exact": 0,
+          "exact_lp_ilp": 0,
+          "certified": 118
+        },
+        "lognormal2:seed2": {
+          "base_strict_certified": 118,
+          "base_gap_rows": 0,
+          "pool_exact": 0,
+          "exact_lp_ilp": 0,
+          "certified": 118
+        }
+      }
+    },
+    "mandatory_insufficient": {
+      "instances": 532,
+      "rows": 6384,
+      "base_strict_certified": 6268,
+      "base_gap_rows": 116,
+      "base_gap_rate": 0.01817,
+      "pool_exact": 109,
+      "exact_lp_ilp": 7,
+      "certified": 6384,
+      "unresolved": 0,
+      "by_scenario": {
+        "uniform10:seed0": {
+          "base_strict_certified": 516,
+          "base_gap_rows": 16,
+          "pool_exact": 16,
+          "exact_lp_ilp": 0,
+          "certified": 532
+        },
+        "uniform10:seed1": {
+          "base_strict_certified": 528,
+          "base_gap_rows": 4,
+          "pool_exact": 4,
+          "exact_lp_ilp": 0,
+          "certified": 532
+        },
+        "uniform10:seed2": {
+          "base_strict_certified": 523,
+          "base_gap_rows": 9,
+          "pool_exact": 9,
+          "exact_lp_ilp": 0,
+          "certified": 532
+        },
+        "uniform1000:seed0": {
+          "base_strict_certified": 512,
+          "base_gap_rows": 20,
+          "pool_exact": 20,
+          "exact_lp_ilp": 0,
+          "certified": 532
+        },
+        "uniform1000:seed1": {
+          "base_strict_certified": 525,
+          "base_gap_rows": 7,
+          "pool_exact": 4,
+          "exact_lp_ilp": 3,
+          "certified": 532
+        },
+        "uniform1000:seed2": {
+          "base_strict_certified": 529,
+          "base_gap_rows": 3,
+          "pool_exact": 3,
+          "exact_lp_ilp": 0,
+          "certified": 532
+        },
+        "lognormal1:seed0": {
+          "base_strict_certified": 519,
+          "base_gap_rows": 13,
+          "pool_exact": 13,
+          "exact_lp_ilp": 0,
+          "certified": 532
+        },
+        "lognormal1:seed1": {
+          "base_strict_certified": 521,
+          "base_gap_rows": 11,
+          "pool_exact": 11,
+          "exact_lp_ilp": 0,
+          "certified": 532
+        },
+        "lognormal1:seed2": {
+          "base_strict_certified": 524,
+          "base_gap_rows": 8,
+          "pool_exact": 8,
+          "exact_lp_ilp": 0,
+          "certified": 532
+        },
+        "lognormal2:seed0": {
+          "base_strict_certified": 521,
+          "base_gap_rows": 11,
+          "pool_exact": 8,
+          "exact_lp_ilp": 3,
+          "certified": 532
+        },
+        "lognormal2:seed1": {
+          "base_strict_certified": 530,
+          "base_gap_rows": 2,
+          "pool_exact": 2,
+          "exact_lp_ilp": 0,
+          "certified": 532
+        },
+        "lognormal2:seed2": {
+          "base_strict_certified": 520,
+          "base_gap_rows": 12,
+          "pool_exact": 11,
+          "exact_lp_ilp": 1,
+          "certified": 532
+        }
+      }
+    }
+  },
+  "all_target_counts": {
+    "nci_pid": {
+      "targets": 2175,
+      "mandatory_suffices": 1012,
+      "mandatory_insufficient": 1163
+    },
+    "reactome": {
+      "targets": 2659,
+      "mandatory_suffices": 2137,
+      "mandatory_insufficient": 522
+    },
+    "all": {
+      "targets": 4834,
+      "mandatory_suffices": 3149,
+      "mandatory_insufficient": 1685
+    }
+  },
+  "all_targets_cross_tab": {
+    "mandatory_suffices": {
+      "instances": 3149,
+      "rows": 6298,
+      "base_strict_certified": 6298,
+      "base_gap_rows": 0,
+      "base_gap_rate": 0.0,
+      "pool_exact": 0,
+      "exact_lp_ilp": 0,
+      "certified": 6298,
+      "unresolved": 0,
+      "by_scenario": {
+        "uniform1000:seed0": {
+          "base_strict_certified": 3149,
+          "base_gap_rows": 0,
+          "pool_exact": 0,
+          "exact_lp_ilp": 0,
+          "certified": 3149
+        },
+        "lognormal2:seed0": {
+          "base_strict_certified": 3149,
+          "base_gap_rows": 0,
+          "pool_exact": 0,
+          "exact_lp_ilp": 0,
+          "certified": 3149
+        }
+      }
+    },
+    "mandatory_insufficient": {
+      "instances": 1685,
+      "rows": 3370,
+      "base_strict_certified": 3338,
+      "base_gap_rows": 32,
+      "base_gap_rate": 0.009496,
+      "pool_exact": 29,
+      "exact_lp_ilp": 3,
+      "certified": 3370,
+      "unresolved": 0,
+      "by_scenario": {
+        "uniform1000:seed0": {
+          "base_strict_certified": 1664,
+          "base_gap_rows": 21,
+          "pool_exact": 21,
+          "exact_lp_ilp": 0,
+          "certified": 1685
+        },
+        "lognormal2:seed0": {
+          "base_strict_certified": 1674,
+          "base_gap_rows": 11,
+          "pool_exact": 8,
+          "exact_lp_ilp": 3,
+          "certified": 1685
+        }
+      }
+    }
+  },
+  "exact_lp_ilp_rows": [
+    {
+      "family": "lognormal2",
+      "seed": 0,
+      "dataset": "nci_pid",
+      "target": 3365,
+      "mandatory_suffices": false,
+      "exact_lp_value": 17521.0,
+      "exact_opt": 17521,
+      "exact_gap": 0.0
+    },
+    {
+      "family": "lognormal2",
+      "seed": 0,
+      "dataset": "nci_pid",
+      "target": 4995,
+      "mandatory_suffices": false,
+      "exact_lp_value": 17202.0,
+      "exact_opt": 17202,
+      "exact_gap": 0.0
+    },
+    {
+      "family": "lognormal2",
+      "seed": 0,
+      "dataset": "nci_pid",
+      "target": 6204,
+      "mandatory_suffices": false,
+      "exact_lp_value": 8632.0,
+      "exact_opt": 8632,
+      "exact_gap": 0.0
+    },
+    {
+      "family": "lognormal2",
+      "seed": 2,
+      "dataset": "nci_pid",
+      "target": 8054,
+      "mandatory_suffices": false,
+      "exact_lp_value": 2104.0,
+      "exact_opt": 2104,
+      "exact_gap": 0.0
+    },
+    {
+      "family": "uniform1000",
+      "seed": 1,
+      "dataset": "nci_pid",
+      "target": 6946,
+      "mandatory_suffices": false,
+      "exact_lp_value": 5846.0,
+      "exact_opt": 5846,
+      "exact_gap": 0.0
+    },
+    {
+      "family": "uniform1000",
+      "seed": 1,
+      "dataset": "nci_pid",
+      "target": 8067,
+      "mandatory_suffices": false,
+      "exact_lp_value": 6298.0,
+      "exact_opt": 6298,
+      "exact_gap": 0.0
+    },
+    {
+      "family": "uniform1000",
+      "seed": 1,
+      "dataset": "nci_pid",
+      "target": 8768,
+      "mandatory_suffices": false,
+      "exact_lp_value": 6650.0,
+      "exact_opt": 6650,
+      "exact_gap": 0.0
+    }
+  ]
+}

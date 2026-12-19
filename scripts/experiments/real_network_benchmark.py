@@ -6,9 +6,9 @@ doubly-reachable subgraph (forward-reachable hyperedges whose head can reach the
 target through forward-reachable hyperedges) and compare:
 
   * LB_chain: nested-cut / chain potential lower bound;
-  * LB_pack:  sparse non-nested cut packing (chain, simultaneous, far/near/first);
+  * LB_pack:  ceiling of the best packing (chain, simultaneous, far/near/first);
   * UB:       trimmed feasible witness (exact cost; zero gap certifies OPT);
-  * exact K&K cutting-plane ILP for residual instances with LB_pack < UB.
+  * multi-cut ascent, then a cutting-plane ILP only for remaining gaps.
 
 Run from the repository root, e.g.:
 
@@ -124,8 +124,14 @@ class Dataset:
         return sorted(reachable, key=lambda t: by_target.get(t, t))
 
 
-def extract_task(ds: Dataset, target):
-    """Single-target doubly-reachable subgraph, relabelled to local bits."""
+def extract_task(ds: Dataset, target, costs=None):
+    """Single-target doubly-reachable subgraph, relabelled to local bits.
+
+    `costs`, if given, is an alternative global edge-cost vector indexed by
+    the dataset's original edge IDs (used by weight-perturbation experiments).
+    """
+    if costs is None:
+        costs = ds.costs
     backward = {target}
     queue = deque([target])
     dr_set = set()
@@ -158,7 +164,7 @@ def extract_task(ds: Dataset, target):
         head = 0
         for v in ds.head_sets[i]:
             head |= 1 << local[v]
-        edges.append((tail, head, ds.costs[i]))
+        edges.append((tail, head, costs[i]))
     sources_mask = 0
     for v in ds.sources:
         j = local.get(v)
@@ -853,11 +859,13 @@ def main(argv=None):
                         "forward-reachable hyperedges (backward BFS restricted to "
                         "forward-reachable edges)",
             "source_set": "original in-degree-0 sources present in the subgraph",
-            "costs": "original unit weights",
+            "costs": "unit weights in the input JSON",
             "lb_chain": "threshold / chain potential lower bound (nested cuts)",
-            "lb_pack": "best checked packing among chain, simultaneous, far, near, first",
+            "lb_pack": "ceiling of the best checked packing among chain, "
+                       "simultaneous, far, near, first",
             "ub": "minimum cost feasible witness from trim over all candidate packs",
-            "certified": "lb_pack == ub (zero integrality gap, exact OPT)",
+            "certified": "ceil(checked packing value) == ub certifies integer OPT. "
+                         "To certify LP equality directly, the unrounded value must match ub.",
             "residual": "base gaps are re-solved with a fractional simultaneous ascent "
                         "over multiple blocking orders per round (seeds 0,1,2; 8 extra "
                         "orders) plus trim; unresolved cases fall back to K&K "

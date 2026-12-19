@@ -3,11 +3,11 @@
   "protocol": {
     "instance": "single-target doubly-reachable subgraph: forward-reachable hyperedges whose head reaches the target through forward-reachable hyperedges (backward BFS restricted to forward-reachable edges)",
     "source_set": "original in-degree-0 sources present in the subgraph",
-    "costs": "original unit weights",
+    "costs": "unit weights in the input JSON",
     "lb_chain": "threshold / chain potential lower bound (nested cuts)",
-    "lb_pack": "best checked packing among chain, simultaneous, far, near, first",
+    "lb_pack": "ceiling of the best checked packing among chain, simultaneous, far, near, first",
     "ub": "minimum cost feasible witness from trim over all candidate packs",
-    "certified": "lb_pack == ub (zero integrality gap, exact OPT)",
+    "certified": "ceil(checked packing value) == ub certifies integer OPT. To certify LP equality directly, the unrounded value must match ub.",
     "residual": "base gaps are re-solved with a fractional simultaneous ascent over multiple blocking orders per round (seeds 0,1,2; 8 extra orders) plus trim; unresolved cases fall back to K&K cut-covering ILP (SciPy/HiGHS) and optional exact cut-LP separation MILP"
   },
   "elapsed_seconds": 3.34,

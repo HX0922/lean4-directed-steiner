@@ -13,13 +13,12 @@ For every feasible edge set F one has f(S | T) - f(S) <= cost(F), so
     SHANNON = max_f  f(S | T) - f(S)
 
 is a valid lower bound ("polymatroid certificate ceiling").  It dominates
-LB_chain, the full cut LP and every linear rank certificate, because all those
-bounds are realised by special submodular functions (or nonnegative sums of
-them).  The LP has 2^n variables; local 2-element submodularity inequalities
+LB_chain, the full cut LP and unrounded linear rank certificates. These
+bounds use submodular functions with edge increments within the same budget.  The LP has 2^n variables; local 2-element submodularity inequalities
 plus monotonicity are equivalent to global submodularity.
 
 Compared bounds on each instance:
-  opt        exact optimum (subset-state Dijkstra)
+  opt        exact optimum (subset-state dynamic programming)
   lb_chain   L1 chain potential bound
   lp_cut     full cut LP (fractional edge selection)
   lp_cum     repaired cumulative layered LP (LPfix/LPcum)

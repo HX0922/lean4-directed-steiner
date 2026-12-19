@@ -1,0 +1,39 @@
+{
+  "nci_pid": {
+    "targets": 2175,
+    "mandatory_edges_suffice": 1012,
+    "chain_below_opt": 471,
+    "chain_below_opt_and_mandatory_edges_suffice": 53,
+    "chain_below_opt_and_mandatory_edges_insufficient": 418,
+    "unrounded_residuals": {
+      "5348": {
+        "packed": "11",
+        "feasible_cost": 11
+      },
+      "5525": {
+        "packed": "7",
+        "feasible_cost": 7
+      },
+      "6582": {
+        "packed": "7",
+        "feasible_cost": 7
+      },
+      "6893": {
+        "packed": "5",
+        "feasible_cost": 5
+      },
+      "7692": {
+        "packed": "4",
+        "feasible_cost": 4
+      }
+    }
+  },
+  "reactome": {
+    "targets": 2659,
+    "mandatory_edges_suffice": 2137,
+    "chain_below_opt": 179,
+    "chain_below_opt_and_mandatory_edges_suffice": 65,
+    "chain_below_opt_and_mandatory_edges_insufficient": 114,
+    "unrounded_residuals": {}
+  }
+}
