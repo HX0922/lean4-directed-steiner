@@ -1,0 +1,65 @@
+[
+  {
+    "dataset": "nci_pid",
+    "family": "lognormal2",
+    "seed": 0,
+    "target": 3365,
+    "cost": 17521,
+    "cuts": 83,
+    "denominator": 2
+  },
+  {
+    "dataset": "nci_pid",
+    "family": "lognormal2",
+    "seed": 0,
+    "target": 4995,
+    "cost": 17202,
+    "cuts": 81,
+    "denominator": 2
+  },
+  {
+    "dataset": "nci_pid",
+    "family": "lognormal2",
+    "seed": 0,
+    "target": 6204,
+    "cost": 8632,
+    "cuts": 20,
+    "denominator": 1
+  },
+  {
+    "dataset": "nci_pid",
+    "family": "lognormal2",
+    "seed": 2,
+    "target": 8054,
+    "cost": 2104,
+    "cuts": 107,
+    "denominator": 1
+  },
+  {
+    "dataset": "nci_pid",
+    "family": "uniform1000",
+    "seed": 1,
+    "target": 6946,
+    "cost": 5846,
+    "cuts": 95,
+    "denominator": 2778
+  },
+  {
+    "dataset": "nci_pid",
+    "family": "uniform1000",
+    "seed": 1,
+    "target": 8067,
+    "cost": 6298,
+    "cuts": 93,
+    "denominator": 350
+  },
+  {
+    "dataset": "nci_pid",
+    "family": "uniform1000",
+    "seed": 1,
+    "target": 8768,
+    "cost": 6650,
+    "cuts": 101,
+    "denominator": 670
+  }
+]

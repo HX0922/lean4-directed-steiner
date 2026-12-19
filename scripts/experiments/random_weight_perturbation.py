@@ -7,35 +7,11 @@ Is that zero gap an artifact of unit weights?
 Protocol: take the 650 instances (committed selection file) and assign
 independent random *integer* weights to the original edges of each dataset
 (one global weight vector per dataset x family x seed, restricted to the
-instance's doubly-reachable edges).  Integer weights keep every dual price and
-`check` exact.  For each scenario we run:
-
-  1. `evaluate`: chain, simultaneous, far/near/first sparse dual ascent + trim;
-     every row where a checked packing equals a checked witness is already a
-     strict zero-gap certificate (cut LP = OPT);
-  2. for the remaining rows, a restricted cut-pool LP: collect every cut side
-     produced by the base ascents and by `multi`-order ascents (seeds 0..S-1,
-     n_orders=N), solve the dual packing LP
-         max sum_c y_c  s.t.  sum_{c: e crosses c} y_c <= w_e,  y >= 0,
-     apply greedy separation rounds w.r.t. the LP primal marginals, and finally
-     verify *exactly* with `check` that the (integral) dual packing is feasible
-     and with `Task.closure`/`_forward` that the (integral) primal witness is
-     feasible.  When both sides are integral and have the same cost C, the full
-     cut LP equals OPT = C: the restricted dual packing is a valid lower bound
-     for the full cut LP, and the witness is a valid integer solution, so
-     full-LP <= OPT can sandwich only at C.
-  3. for rows still open after 2, an exact cut-LP separation plus pool ILP:
-     batched separation MILPs (one exact objective x, several small
-     perturbations) add violated cuts until the unperturbed separation optimum
-     is >= 1 - 1e-6 (full cut LP proven equal to the restricted LP value);
-     then the pool ILP  min w.x  s.t. all pool cuts, x binary  is solved to
-     optimality.  The pool ILP relaxes the integer problem and, if its optimum
-     reaches the target, is also a feasible witness, so OPT equals the ILP
-     value and `exact_gap = OPT - cut_LP` is exact.
-
-A row is *strictly certified* when a checked dual packing has value exactly
-equal to a checked feasible witness cost; that is a proof of cut-LP = OPT.
-`ceil`-certified only rounds a fractional dual up to the integer optimum.
+instance's doubly-reachable edges). The base ascent, restricted LP and
+separation MILPs are successive ways to generate candidate solutions.
+A strict equality certificate requires an unrounded rational cut packing
+checked against every edge and an integer witness checked by reachability
+at the same cost. Solver tolerances alone do not certify this equality.
 
 Run from the repository root:
 
@@ -347,29 +323,42 @@ def pool_lp_resolve(task, idx, ub_base, seeds, n_orders, sep_rounds, sep_tries):
     }
 
 
+def matching_packing(task, pool, cols, y, cost):
+    """Recover a rational dual matching a checked integer witness.
+
+    Only the listed cuts, the edge budgets and the *unrounded* sum matter.
+    No optimality status or tolerance from either solver is trusted here.
+    """
+    positive = [(pool[key], float(v)) for key, v in zip(cols, y) if v > 0]
+    for limit in (1, 2, 10, 100, 1000, 10000, 100000, 1000000):
+        cuts = {side: Fraction(v).limit_denominator(limit) for side, v in positive}
+        cuts = {side: price for side, price in cuts.items() if price}
+        if sum(cuts.values()) != cost:
+            continue
+        try:
+            value, _ = check(task, cuts)
+        except ValueError:
+            continue
+        if value == cost:
+            return cuts
+    return None
+
+
 def exact_cut_lp_opt(task, idx, *, seed=0, batch=8, rounds=30,
                      sep_time_limit=8.0, ilp_time_limit=30.0,
                      ilp_iters=20, time_cap=120.0):
-    """Exact full cut-LP value by batched separation, then exact pool ILP.
+    """Generate candidates by batched MILP separation and a restricted ILP.
 
-    The unperturbed separation MILP (b=0) is solved to optimality: when its
-    optimum is >= 1 - 1e-6 the current LP primal satisfies every cut, so the
-    restricted dual packing value equals the full cut LP value.  Perturbed
-    separation objectives (b>0) only generate extra valid violated cuts to
-    speed up convergence.
-
-    The final pool ILP  min w.x  s.t. all pool cuts, x binary  is a relaxation
-    of the original integer problem.  If its optimal solution reaches the
-    target, its cost C satisfies OPT <= C (witness) and OPT >= C (relaxation),
-    so OPT = C.  Comparing C with the exact cut LP gives the exact integrality
-    gap.
+    Legacy exact_lp_proven and exact_gap fields report numerical diagnostics.
+    Only checked_equal records a verified zero gap. It requires matching
+    rational packing and integer solution, regardless of solver status.
     """
     t0 = time.perf_counter()
     pool = pool_from_packs(task, idx, range(_POOL_SEEDS), _POOL_ORDERS)
     val, x, y, cols = solve_pool_lp(idx, pool)
     rng = np.random.default_rng(seed)
 
-    # --- separation MILP over sink-side variables x_v (binary) + b_e, z_e ----
+    # --- separation MILP over source-side variables x_v (binary) + b_e, z_e ----
     domain_vertices = [vv.bit_length() - 1 for vv in bits(idx.domain)]
     local = {vv: j for j, vv in enumerate(domain_vertices)}
     nv = len(domain_vertices)
@@ -498,7 +487,16 @@ def exact_cut_lp_opt(task, idx, *, seed=0, batch=8, rounds=30,
         if time.perf_counter() - t0 > time_cap + 60.0:
             break
 
+    packing = None
+    if ilp_opt is not None:
+        witness = [i for i in range(idx.E) if chosen & idx.edge_bits[i]]
+        _check_witness(task, witness, ilp_opt)
+        packing = matching_packing(task, pool, cols, y, ilp_opt)
     return {
+        "checked_equal": packing is not None,
+        "checked_cuts": len(packing) if packing is not None else None,
+        "checked_denominator": (math.lcm(*(v.denominator for v in packing.values()))
+                                if packing is not None else None),
         "exact_lp_proven": bool(lp_proven),
         "exact_lp_value": round(val, 4),
         "exact_pool": len(pool),
@@ -566,29 +564,24 @@ def solve_one(item):
         if info["exact_closed"]:
             opt = info["dual_value"]
             method = "pool_lp_exact"
-        elif info["numeric_closed"]:
-            opt = info["primal_cost"]
-            method = "pool_lp_numeric"
     if opt is None:
         seed_exact = zlib.crc32(
             f"{name}:{family}:{seed}:{target}".encode()) & 0xFFFFFFFF
         info = exact_cut_lp_opt(task, idx, seed=seed_exact)
         row.update(info)
-        if info["exact_lp_proven"]:
-            lb = max(lb, info["exact_lp_value"])
         if info["exact_opt"] is not None:
-            opt = info["exact_opt"]
             ub = min(ub, info["exact_opt"])
+        if info["checked_equal"]:
+            opt = lb = info["exact_opt"]
             method = "exact_lp_ilp"
     row.update({
         "lb": _num(lb),
         "ub": int(ub),
         "opt": opt,
         "method": method,
-        "certified_exact": bool(opt is not None and method != "pool_lp_numeric"),
+        "certified_exact": bool(opt is not None),
         "certified": bool(opt is not None),
-        "rel_gap_final": 0.0 if opt is not None else (
-            float((ub - lb) / ub) if ub else 0.0),
+        "rel_gap_final": float((ub - lb) / ub) if ub else 0.0,
         "rel_gap_base": float((ub_base - lb_base) / ub_base) if ub_base else 0.0,
         "rel_gap_chain": float((ub - lb_chain) / ub) if ub else 0.0,
         "seconds": round(time.perf_counter() - t0, 4),
@@ -635,8 +628,9 @@ def summarize(rows):
     out["max_exact_integrality_gap"] = (
         round(max((r.get("exact_gap") or 0.0) for r in rows), 6) if rows else None)
     out["certified_exact"] = sum(1 for r in rows if r["certified_exact"])
-    out["certified_including_numeric"] = sum(1 for r in rows if r["certified"])
-    out["unresolved"] = n - out["certified_including_numeric"]
+    out["certified_including_numeric"] = sum(
+        1 for r in rows if r["certified"] or r.get("numeric_closed"))
+    out["unresolved"] = n - out["certified_exact"]
     out["chain_tight"] = sum(1 for r in rows if r["lb_chain"] == r["ub"])
     out["pool_strictly_above_chain"] = sum(
         1 for r in rows if r["opt"] is not None and r["opt"] > r["lb_chain"])
@@ -832,7 +826,8 @@ def main(argv=None):
             "dual_exact", "dual_value", "dual_cuts", "dual_rational", "exact_closed",
             "numeric_closed", "exact_lp_proven", "exact_lp_value", "exact_pool",
             "exact_rounds", "exact_sep_cuts", "exact_opt", "exact_ilp_iters",
-            "exact_gap", "exact_seconds", "base_strict_certified", "certified")}
+            "exact_gap", "exact_seconds", "checked_equal", "checked_cuts",
+            "checked_denominator", "base_strict_certified", "certified")}
         for r in rows if not r["base_strict_certified"]
     ]
     residual_rows.sort(
@@ -842,21 +837,12 @@ def main(argv=None):
         "generated_by": "scripts/experiments/random_weight_perturbation.py",
         "protocol": {
             **summary_protocol(args.families),
-            "selection": "Stage 4B instances with lb_pack > lb_chain (650/4834); "
-                         "LB_chain strictly below certified OPT under unit weights",
+            "selection": ("all reachable targets" if args.all_targets else
+                          "selected targets from the input selection file"),
             "all_targets": bool(args.all_targets),
-            "certified": "base: checked dual packing value == checked feasible "
-                         "witness cost (strict zero cut-LP gap). pool: restricted "
-                         "dual packing LP over ascent-generated cuts, then exact "
-                         "`check` on an integer dual packing and exact `Task.closure` "
-                         "on an integer witness; equal cost C proves full cut LP = "
-                         "OPT = C. numeric: integral witness cost equals the LP "
-                         "value to 1e-5 relative but no integer dual was extracted. "
-                         "exact_lp_ilp: rows still open after pool resolution get "
-                         "batched separation MILP cuts until the LP separation "
-                         "optimum is >= 1 (full cut LP proven), then a pool ILP "
-                         "whose optimal solution reaches the target (OPT proven "
-                         "equal to the ILP value); exact_gap = OPT - cut_LP.",
+            "certified": "An exactly checked rational cut packing matches a "
+                         "reachable integer solution without rounding. The legacy "
+                         "exact_lp_proven and exact_gap fields are solver diagnostics.",
             "pool": {
                 "seeds": _POOL_SEEDS, "orders": _POOL_ORDERS,
                 "separation_rounds": _SEP_ROUNDS,
@@ -885,7 +871,7 @@ def main(argv=None):
         print(f"{key}: base={s['base_strict_certified']}/{s['n']} "
               f"pool_exact={s['pool_exact_closed']} "
               f"pool_numeric={s['pool_numeric_closed']} "
-              f"certified={s['certified_including_numeric']}/{s['n']} "
+              f"certified={s['certified_exact']}/{s['n']} "
               f"chain_tight={s['chain_tight']} "
               f"mean_gap_base={s['mean_rel_gap_base']} "
               f"mean_gap_final={s['mean_rel_gap_final']} "

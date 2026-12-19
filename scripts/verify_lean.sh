@@ -61,6 +61,10 @@ import LeanLab
 #print axioms LeanLab.DirectedSteiner.ValidSlice.lift_packing
 #print axioms LeanLab.DirectedSteiner.ValidSlice.certify
 #print axioms LeanLab.DirectedSteiner.ValidSlice.chainLowerBound_eq
+#print axioms LeanLab.DirectedSteiner.mandatoryEdges_le_fracCost
+#print axioms LeanLab.DirectedSteiner.cutFeasible_of_deletions
+#print axioms LeanLab.DirectedSteiner.packing_of_support
+#print axioms LeanLab.DirectedSteiner.triangle_le_cost
 LEAN
 AXIOM_OUT="$(lake env lean "$TMP_CHECK" 2>&1)"
 echo "$AXIOM_OUT"

@@ -26,6 +26,7 @@ This project formalizes the Directed Steiner Hypertree problem in Lean 4 v4.37.0
 - [`LeanLab/Verified/MandatoryPrice.lean`](LeanLab/Verified/MandatoryPrice.lean) — General monotone submodular / polymatroid lower bound (`polymatroid_le_cost`), mandatory-fact residual pricing (`bound_le_cost`), and a decidable criterion for when the mandatory floor bound is tight, with solution recovery (`optimum_eq_floor_iff`, `solve_sound`).
 - [`LeanLab/Verified/AutomaticRank.lean`](LeanLab/Verified/AutomaticRank.lean) — Automatic binary rank lower bound from two same-order greedy completions (`bound_le_cost`, `candidate_optimal_iff`, `solve_sound`).
 - [`LeanLab/Verified/ReachSlice.lean`](LeanLab/Verified/ReachSlice.lean) — Forward-backward pruning preserves exact `OPT`, full fractional Cut-LP, and, on feasible instances, `LB_chain`, lifting pruned cut certificates and optimal solutions directly back to full hypergraphs (`ValidSlice.optimum_eq`, `ValidSlice.lift_packing`, `ValidSlice.certify`).
+- [`LeanLab/Verified/CutTriangle.lean`](LeanLab/Verified/CutTriangle.lean) — Mandatory-edge sufficiency for exact Cut-LP under all nonnegative weights (`mandatoryEdges_le_fracCost`), single-edge deletion certificate for half-integral full-cut feasibility (`cutFeasible_of_deletions`), and interacting-cut integrality-gap certification (`triangle_le_cost`).
 
 ## Docs & Experiments
 - [`docs/DirectedSteiner.md`](docs/DirectedSteiner.md) — Mathematical formulation and Lean mapping
@@ -36,6 +37,8 @@ This project formalizes the Directed Steiner Hypertree problem in Lean 4 v4.37.0
 - [`docs/experiments/2026-12-19-cut-packing.md`](docs/experiments/2026-12-19-cut-packing.md) — Non-nested dual-ascent cut packing, mandatory pricing, automatic binary rank, and Lean-checked certificates
 - [`docs/experiments/2026-12-19-real-networks.md`](docs/experiments/2026-12-19-real-networks.md) — Two unit-cost graphs with 4,834 reachable single targets. Checked packings match feasible costs after a second pass on five targets. Mandatory edges alone suffice for 3,149 targets. The chain bound is loose and mandatory edges alone are insufficient on 532 targets. Only selected instances were checked in Lean.
 - [`docs/experiments/2026-12-19-reach-slice.md`](docs/experiments/2026-12-19-reach-slice.md) — Full-graph lifting of pruned certificates on NCI-PID & Reactome pathways
+- [`docs/experiments/2026-12-19-random-weights.md`](docs/experiments/2026-12-19-random-weights.md) — Synthetic positive integer weight perturbations across 16,168 unique `(target, weight)` runs, all matched by exact rational packing and feasible certificates
+- [`docs/experiments/2026-12-19-cut-triangle.md`](docs/experiments/2026-12-19-cut-triangle.md) — Strictly positive integer weight counterexample on NCI-PID target 4785 (`LP = 40 < OPT = 41`, Lean-checked on the full graph with `native_decide`; parametric family `37 + 3k` vs. `37 + 4k`)
 - [`docs/references/README.md`](docs/references/README.md) — Reference index (PDFs omitted)
 
 ## Verification
@@ -44,4 +47,4 @@ This project formalizes the Directed Steiner Hypertree problem in Lean 4 v4.37.0
 bash scripts/verify_lean.sh
 ```
 
-This builds 16 verified modules and audits the axiom dependencies of 38 selected declarations, including one basic example. External datasets and generated instance certificates are excluded.
+This builds 17 verified modules and audits the axiom dependencies of 42 selected declarations, including one basic example. External datasets and generated instance certificates are excluded.

@@ -11,7 +11,7 @@
 
 ATG 提供启发，现有定理没有把渐近价格等同于单次选边费用。原版分层 LP 在[样本筛选](experiments/2026-12-18-hyperpath-lp-screening.md)中未优于链下界，未纳入形式化。多情境决策与不确定可达性留待另行定义。
 
-## 2. 已验真定理库（`LeanLab/Verified/`，全部 16 模块零 `sorry`）
+## 2. 已验真定理库（`LeanLab/Verified/`，全部 17 模块零 `sorry`）
 
 | 编号 | 模块 | 定理与示例索引 | 贡献者 | 阶段 |
 |---|---|---|---|---|
@@ -31,12 +31,13 @@ ATG 提供启发，现有定理没有把渐近价格等同于单次选边费用�
 | **S4-2** | `LeanLab/Verified/MandatoryPrice.lean` | `polymatroid_budget`, `polymatroid_le_cost`, `MandatoryPrice.bound_le_cost`, `MandatoryPrice.optimum_eq_floor_iff`, `MandatoryPrice.solve_isSome_iff`, `MandatoryPrice.solve_sound` | `@astra` | Stage 3+4 |
 | **S4-3** | `LeanLab/Verified/AutomaticRank.lean` | `AutomaticRank.complete_antitone`, `AutomaticRank.bound_le_cost`, `AutomaticRank.candidate_optimal_iff`, `AutomaticRank.combined_le_cost`, `AutomaticRank.solve_sound` | `@astra` | Stage 3+4 |
 | **S4B** | `LeanLab/Verified/ReachSlice.lean` | `validSlice_of_backward`, `ValidSlice.optimum_eq`, `ValidSlice.lift_packing`, `ValidSlice.certify`, `ValidSlice.chainLowerBound_eq` | `@astra` | Stage 4B |
+| **S4B** | `LeanLab/Verified/CutTriangle.lean` | `mandatoryEdges_le_fracCost`, `cutFeasible_of_deletions`, `packing_of_support`, `triangle_le_cost` | `@astra` | Stage 4B |
 
 ---
 
 ## 3. 模块依赖图
 
-箭头从依赖指向使用方。图中省略 Mathlib 导入。虚线是普通 `import`，验证模块间的实线是 `public import`。根文件 [LeanLab.lean](../LeanLab.lean) 直接导入基础模块和全部 16 个验证模块，为便于阅读只画通往根的末端连线。
+箭头从依赖指向使用方。图中省略 Mathlib 导入。虚线是普通 `import`，验证模块间的实线是 `public import`。根文件 [LeanLab.lean](../LeanLab.lean) 直接导入基础模块和全部 17 个验证模块，为便于阅读只画通往根的末端连线。
 
 ```mermaid
 flowchart TD
@@ -60,6 +61,7 @@ flowchart TD
     AR["Verified/AutomaticRank.lean"]
 
     RS["Verified/ReachSlice.lean"]
+    CT["Verified/CutTriangle.lean"]
     ROOT["LeanLab.lean"]
 
     DS --> SS
@@ -83,11 +85,13 @@ flowchart TD
     SS --> MP
     WX --> AR
     MP --> AR
+    CP --> CT
 
     B --> ROOT
     M2 --> ROOT
     DP --> ROOT
     XA --> ROOT
+    CT --> ROOT
     CP --> RS
     RS --> ROOT
     AR --> ROOT
@@ -97,6 +101,6 @@ flowchart TD
 
 ## 4. 构建与审计
 
-运行 `bash scripts/verify_lean.sh`。脚本包含 `lake build`、源码检查以及 38 个指定声明的公理依赖检查。清单包含 `LeanLab.exists_prime_ge`，不能当作 38 条 Steiner 研究成果，也不能当作逐定理公理审计。实例检查的范围与额外信任项见[实验汇总](RESULTS.md)。
+运行 `bash scripts/verify_lean.sh`。脚本包含 `lake build`、源码检查以及 42 个指定声明的公理依赖检查。清单包含 `LeanLab.exists_prime_ge`，不能当作 42 条 Steiner 研究成果，也不能当作逐定理公理审计。实例检查的范围与额外信任项见[实验汇总](RESULTS.md)。
 
 构建产物、原始网络和本地生成的证书不随公开快照分发。公开参考文献使用[索引](references/README.md)。

@@ -64,6 +64,7 @@ $$D=\max_{\text{源侧两两按包含可比的打包}}\sum_X y_X
 | 必需点计价 | `optimum_eq_floor_iff` 判定必需费用下界何时取等，条件是只用紧边能到达全部终点。 | 只判定这一个下界。 |
 | [HypergraphReductions](../LeanLab/Verified/HypergraphReductions.lean) | 封闭集刻画、枢纽替换、用零费辅助边合并两个输入的一步变换。后两者保持 OPT。 | 没有形式化树宽算法或复杂度归约。 |
 | [ReachSlice](../LeanLab/Verified/ReachSlice.lean) | 满足 `ValidSlice` 的裁剪保持 OPT 与全割 LP，可行时也保持 $D$。割证书可提升回原图。 | 裁剪可减少实际规模，未给出最坏规模改进。 |
+| [CutTriangle](../LeanLab/Verified/CutTriangle.lean) | `mandatoryEdges_le_fracCost` 证明必选边集本身可行时，任意非负权下全割 LP 等于 OPT；`cutFeasible_of_deletions` 与 `triangle_le_cost` 由单边删除与三割交互认证半整数解与严格整性间隙。 | 必选边条件解释了单位权样本中的 3,149 个目标，但不覆盖其余 532 个非平凡目标。 |
 
 ## 5. 实验结果 [E]
 
@@ -71,11 +72,13 @@ $$D=\max_{\text{源侧两两按包含可比的打包}}\sum_X y_X
 - [Shannon LP](experiments/2026-12-19-shannon-ceiling.md) 在 80 个随机小实例上与全割 LP、OPT 数值相等。另一组三角集合覆盖例中，两种 LP 都为 6.5，OPT 为 7，取整就可补齐。另测 670 个实例，全割 LP 在 667 个上达到 OPT。
 - [稀疏割打包](experiments/2026-12-19-cut-packing.md) 在 1,000 个随机单终点实例上，逐例取多种规则的最好值后，与全割 LP 的比值平均约 99.87%，最低约 66.67%，994 例取等。
 - [两张单位权网络](experiments/2026-12-19-real-networks.md) 有 4,834 个可达单终点，其中 1,837 个裁剪后仅一条边。基础流程有 4,829 例上下界相等。另 5 例中，4 例改善可行方案，1 例提高下界。最终全体的未取整打包值与可行费用一致。650 例链下界偏低，其中 532 例单靠必需边也无法到达。目标共享图和源点，不是独立网络样本。
+- [随机权扰动实验](experiments/2026-12-19-random-weights.md) 在 650 个链下界偏低目标（含上述 532 个必选边不足目标）上测试 4 类合成正整数权 × 3 种子共 7,800 次，另加全部 4,834 目标 × 2 场景对照（合并去重 16,168 个组合）。最终全部 16,168 组合均由精确有理割打包与可行整数方案核验取等（原先依赖 HiGHS 的最后 7 行已补齐精确有理证书；116 次基版稀疏上升缺口全部落在该 532 个目标内）。结论仅针对抽样的合成整数权分布。
+- [原图定向赋权反例](experiments/2026-12-19-cut-triangle.md) 保持 NCI-PID 原图、源集和目标 4785 不变，构造严格正整数费用得到全割 LP = 40 < OPT = 41（**[L\*]** 原图 Lean 检查，使用 `native_decide`）；同一赋权规则对任意正整数 $k\ge1$ 给出 $37+3k$ 与 $37+4k$（**[P]** 纸面证明）。这与随机样本取等相容，但排除了该图在任意正权下全割多面体都整的猜想。
 
 ## 6. 验证范围
 
-- **[L]** [验证脚本](../scripts/verify_lean.sh) 构建 LeanLab，扫描 `Verified/` 中的占位符与公理声明，并对清单中的 38 条声明运行 `#print axioms`（含基础示例）。本次构建覆盖 16 个验证模块，清单输出只涉及 `propext`、`Classical.choice`、`Quot.sound`。脚本的允许列表还包含 `Lean.ofReduceBool` 和 `Lean.trustCompiler`，本次清单未用到这两项。清单没有逐条覆盖全部定理。
-- **[L]** 实验记录另有 3 份裁剪图实例检查。**[L\*]** [另 3 份原图检查](experiments/2026-12-19-reach-slice.md) 使用 `native_decide`，额外信任编译执行。两组均为抽样，生成文件不随仓库分发。其余目标的证书用 Python 检查。原始数据转换与序列化未形式化。
+- **[L]** [验证脚本](../scripts/verify_lean.sh) 构建 LeanLab，扫描 `Verified/` 中的占位符与公理声明，并对清单中的 42 条声明运行 `#print axioms`（含基础示例）。本次构建覆盖 17 个验证模块，清单输出只涉及 `propext`、`Classical.choice`、`Quot.sound`。脚本的允许列表还包含 `Lean.ofReduceBool` 和 `Lean.trustCompiler`，本次清单未用到这两项。清单没有逐条覆盖全部定理。
+- **[L]** 实验记录另有 3 份裁剪图实例检查。**[L\*]** [3 份原图裁剪检查](experiments/2026-12-19-reach-slice.md) 与 [1 份原图间隙反例检查](experiments/2026-12-19-cut-triangle.md)（NCI-PID 目标 4785）使用 `native_decide`，额外信任编译执行。均为抽样，生成文件不随仓库分发。其余目标的证书用 Python 检查。原始数据转换与序列化未形式化。
 
 ## 7. 与已有工作的关系
 

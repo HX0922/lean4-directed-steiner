@@ -6,13 +6,10 @@ chain-failing instances into
   * mandatory edges suffice: deleting any single edge of the forced set makes
     the target unreachable, and the forced set alone reaches the target;
   * mandatory edges insufficient: chain < OPT and the forced set alone does not
-    reach the target (the 532-instance "hard" core of the 650).
+    reach the target (532 of the 650 under unit costs).
 
-The deletion-mask recurrence is the same one used by
-`scripts/experiments/real_network_audit.py` (astra); it is repeated here so
-this experiment is self-contained.  It computes, for every vertex, the bitset
-of single-edge deletions under which it remains reachable.  Bit m (the extra
-bit) is the original graph.
+The audit shares deletion tests with the unit-cost benchmark. For legacy
+solver-only rows it consults the separate rational reconstruction report.
 
 Run from the repository root:
 
@@ -26,53 +23,12 @@ import json
 from pathlib import Path
 
 from scripts.experiments.real_network_benchmark import Dataset, default_data_dir
-from scripts.steiner_sharing import bits
-
-
-def deletion_masks(ds):
-    """Bit i at v says v stays reachable after deleting edge i alone.
-
-    Bit m is the original-graph reachability bit.  Sources start with all bits
-    set; an edge clears its own deletion bit and intersects the masks of its
-    tail.  The least fixed point is computed by relaxation.
-    """
-    m = len(ds.costs)
-    every = (1 << (m + 1)) - 1
-    mask = [0] * ds.n
-    for s in ds.sources:
-        mask[s] = every
-    changed = True
-    while changed:
-        changed = False
-        for i, (tail, head) in enumerate(zip(ds.tail_sets, ds.head_sets)):
-            live = every
-            for v in tail:
-                live &= mask[v]
-            live &= ~(1 << i)
-            if live:
-                for v in head:
-                    new = live & ~mask[v]
-                    if new:
-                        mask[v] |= new
-                        changed = True
-    return mask
-
-
-def suffices(ds, forced, target):
-    reached = set(ds.sources)
-    edges = [b.bit_length() - 1 for b in bits(forced)]
-    before = -1
-    while before != len(reached):
-        before = len(reached)
-        for i in edges:
-            if ds.tail_sets[i] <= reached:
-                reached.update(ds.head_sets[i])
-    return target in reached
+from scripts.experiments.real_network_audit import deletion_masks, suffices
 
 
 def mandatory_tags(ds):
-    """dict target -> bool: do all forced edges alone reach the target?"""
-    mask = deletion_masks(ds)
+    """Does each target remain reachable with only its mandatory edges?"""
+    mask, _ = deletion_masks(ds)
     m = len(ds.costs)
     tags = {}
     for v in ds.targets_list():
@@ -81,9 +37,23 @@ def mandatory_tags(ds):
     return tags
 
 
-def cross_tab(instances, tags, summary):
-    """Split residual/base-gap rows of one summary by mandatory-edge tag."""
-    by_scenario = {}
+def cross_tab(instances, tags, summary, recovered=()):
+    """Count strict successes from the data, including independently checked rows."""
+    def verified(r):
+        if r.get("exact_closed") or r.get("checked_equal"):
+            return True
+        if "checked_equal" in r or r["method"] != "exact_lp_ilp":
+            return False
+        key = (r["dataset"], r["family"], r["seed"], r["target"], r["opt"])
+        return key in recovered
+
+    for key, scenario in summary["scenarios"].items():
+        if scenario["n"] != len(instances):
+            raise ValueError("sample size does not match the supplied target list")
+        pending = [r for r in summary["residual_rows"]
+                   if f"{r['family']}:seed{r['seed']}" == key]
+        if len(pending) != len(instances) - scenario["base_strict_certified"]:
+            raise ValueError(f"{key}: incomplete residual rows")
     out = {}
     for subset_value in (True, False):
         name = "mandatory_suffices" if subset_value else "mandatory_insufficient"
@@ -96,6 +66,7 @@ def cross_tab(instances, tags, summary):
                     if (r["dataset"], r["target"]) in keys]
         pool = [r for r in residual if r["method"] == "pool_lp_exact"]
         exact = [r for r in residual if r["method"] == "exact_lp_ilp"]
+        unresolved = sum(not verified(r) for r in residual)
         entry = {
             "instances": len(instances_sub),
             "rows": total_rows,
@@ -104,8 +75,8 @@ def cross_tab(instances, tags, summary):
             "base_gap_rate": round(len(residual) / total_rows, 6) if total_rows else None,
             "pool_exact": len(pool),
             "exact_lp_ilp": len(exact),
-            "certified": total_rows,
-            "unresolved": 0,
+            "certified": total_rows - unresolved,
+            "unresolved": unresolved,
             "by_scenario": {},
         }
         for key in rows:
@@ -118,7 +89,7 @@ def cross_tab(instances, tags, summary):
                 "base_gap_rows": len(sub_res),
                 "pool_exact": sum(1 for r in sub_res if r["method"] == "pool_lp_exact"),
                 "exact_lp_ilp": sum(1 for r in sub_res if r["method"] == "exact_lp_ilp"),
-                "certified": len(instances_sub),
+                "certified": len(instances_sub) - sum(not verified(r) for r in sub_res),
             }
         out[name] = entry
     return out
@@ -172,7 +143,10 @@ def main(argv=None):
             "mandatory_insufficient": len(rows) - sufficient,
         }
 
-    split = cross_tab(selection_instances, tags, summary)
+    recovered = {(r["dataset"], r["family"], r["seed"], r["target"], r["cost"])
+                 for r in json.loads(Path(__file__).with_name(
+                     "random_weight_certificates.json").read_text())}
+    split = cross_tab(selection_instances, tags, summary, recovered)
 
     all_tags = {k: v for k, v in tags.items()}
     all_counts = {}
@@ -191,9 +165,9 @@ def main(argv=None):
         with open(args.all_targets_results) as fh:
             all_summary = json.load(fh)
         # Restrict the cross-tab to the instances present in this experiment.
-        all_targets_split = cross_tab(all_instances, all_tags, all_summary)
+        all_targets_split = cross_tab(all_instances, all_tags, all_summary, recovered)
 
-    # Which of the exact LP+ILP rows lie in the 532-instance hard core?
+    # Classify rows sent to the LP/ILP fallback.
     exact_rows = []
     for r in summary["residual_rows"]:
         if r["method"] == "exact_lp_ilp":
