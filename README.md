@@ -2,7 +2,7 @@
 
 Lean 4 (`v4.37.0`) + Mathlib4 formalization of the **Directed Steiner Hypertree (DSH)** problem (B-connectivity with shared hyperarc costs), certified lower bounds without enumerating exponential cuts, structural tractability, and unbounded separation from the full fractional Cut-LP.
 
-## Verified Modules (`LeanLab/Verified/`, 0 `sorry`, 0 warnings)
+## Verified Modules (`LeanLab/Verified/`, 15 modules, 0 `sorry`, 0 warnings)
 - [`LeanLab/Verified/DirectedSteiner.lean`](LeanLab/Verified/DirectedSteiner.lean) — B-reachability (`Reach`), cut equivalence (`connects_iff_coversCuts`), executable closure (`active`/`closure`), exact small-instance solver (`optimum`), and equivalence with rooted DSH (`optimum_eq_iff_dsh`).
 - [`LeanLab/Verified/SteinerSharing.lean`](LeanLab/Verified/SteinerSharing.lean) — Mandatory relation deletion criterion (`requires_iff`), joint state-table lower bounds (`Checks.bound`), shared-budget composition (`sum_bounds`), additive-vs-fractional cut bound, and a machine-checked 3-terminal gap (`LP = 3 < OPT = 4`).
 - [`LeanLab/Verified/SteinerRank.lean`](LeanLab/Verified/SteinerRank.lean) — Linear-subspace observation rank (`obsRank`), dimension submodularity (`rank_gain_mono`), and one-pass local-to-global lower bounds (`rank_bound`, `rank_family_bound`).
@@ -11,12 +11,21 @@ Lean 4 (`v4.37.0`) + Mathlib4 formalization of the **Directed Steiner Hypertree 
 - [`LeanLab/Verified/MandatoryPoset.lean`](LeanLab/Verified/MandatoryPoset.lean) — Combinatorial reachable state-space upper bound `∏ (|C_i| + 1) ≤ (n + 1)^w` under bounded mandatory-poset width `w` (`card_reachableClosures_le_pow`).
 - [`LeanLab/Verified/XorFamily.lean`](LeanLab/Verified/XorFamily.lean) — Infinite $\mathbb F_2^d$ XOR hypergraph family showing `OPT = LB_rank = d` (`xor_optimum_eq`).
 - [`LeanLab/Verified/XorCutLP.lean`](LeanLab/Verified/XorCutLP.lean) — Exact full Cut-LP value `2 - 2^(1-d) < 2` (`xor_cutLP_feasible`, `xor_cutLP_lower`) and unbounded separation `OPT / LP_cut > d / 2 = Θ(log |V|)` (`xor_unbounded_gap`).
+- [`LeanLab/Verified/GreedySpan.lean`](LeanLab/Verified/GreedySpan.lean) — General linear-matroid greedy spanning optimality (`buy_minimal`) and layered rank-deficit formula (`layerBound_le`, `layerBound_eq_iff`).
+- [`LeanLab/Verified/WeightedXor.lean`](LeanLab/Verified/WeightedXor.lean) — Weighted $\mathbb F_2^d$ XOR Steiner instances solved exactly by executable elimination + greedy span (`solve_eq_optimum`, `xor_optimum_eq_layers`).
+- [`LeanLab/Verified/ClosureDP.lean`](LeanLab/Verified/ClosureDP.lean) — Exact shortest-path / Bellman-Ford dynamic programming over `reachableClosures` (`closureDP_eq_optimum`), completing Situation B together with `MandatoryPoset`.
+- [`LeanLab/Verified/XorAcyclicPositive.lean`](LeanLab/Verified/XorAcyclicPositive.lean) — Acyclic, strictly-positive-weight, `|head| = 1`, `|tail| ≤ 2` layered XOR family proving `OPT / LP_cut > (k + 1) / 3 = Θ(log |V|) → ∞` (`layeredXor_positive_unbounded_gap`).
+- [`LeanLab/Verified/CutPacking.lean`](LeanLab/Verified/CutPacking.lean) — Sparse fractional B-cut packing soundness (`cutPacking_le_cost`, `checkPacking_sound`), exact nested packing ceiling (`nested_cutPacking_le_chainLowerBound`), and `chainLowerBound_le_fracCost`.
+- [`LeanLab/Verified/MandatoryPrice.lean`](LeanLab/Verified/MandatoryPrice.lean) — General monotone submodular / polymatroid lower bound (`polymatroid_le_cost`), mandatory-fact residual pricing (`bound_le_cost`), and exact iff characterization + recovery (`optimum_eq_floor_iff`, `solve_sound`).
+- [`LeanLab/Verified/AutomaticRank.lean`](LeanLab/Verified/AutomaticRank.lean) — Automatic binary rank lower bound from two same-order greedy completions (`bound_le_cost`, `candidate_optimal_iff`, `solve_sound`).
 
 ## Docs & Experiments
 - [`docs/DirectedSteiner.md`](docs/DirectedSteiner.md) — Mathematical formulation and Lean mapping
 - [`docs/SteinerSharing.md`](docs/SteinerSharing.md) — Linear rank certificates, joint state bounds, and $\mathbb F_2^d$ gap derivation
-- [`docs/PROJECT_CHARTER.md`](docs/PROJECT_CHARTER.md) — Formalization roadmap and lemma DAG
+- [`docs/PROJECT_CHARTER.md`](docs/PROJECT_CHARTER.md) — Formalization roadmap, module dependency graph, and audit table
 - [`docs/experiments/2026-12-18-hyperpath-lp-screening.md`](docs/experiments/2026-12-18-hyperpath-lp-screening.md) — Empirical screening (`LB_chain` vs. layered LP vs. `OPT`)
+- [`docs/experiments/2026-12-19-shannon-ceiling.md`](docs/experiments/2026-12-19-shannon-ceiling.md) — Monotone submodular / Shannon LP ceiling vs. full Cut-LP and `LB_chain` on K&K-type and XOR benchmarks
+- [`docs/experiments/2026-12-19-cut-packing.md`](docs/experiments/2026-12-19-cut-packing.md) — Non-nested dual-ascent cut packing, mandatory pricing, automatic binary rank, and Lean-checked certificates
 - [`docs/references/README.md`](docs/references/README.md) — Reference index (PDFs omitted)
 
 ## Verification

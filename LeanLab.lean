@@ -9,3 +9,10 @@ public import LeanLab.Verified.HypergraphReductions
 public import LeanLab.Verified.MandatoryPoset
 public import LeanLab.Verified.XorFamily
 public import LeanLab.Verified.XorCutLP
+public import LeanLab.Verified.GreedySpan
+public import LeanLab.Verified.WeightedXor
+public import LeanLab.Verified.ClosureDP
+public import LeanLab.Verified.XorAcyclicPositive
+public import LeanLab.Verified.CutPacking
+public import LeanLab.Verified.MandatoryPrice
+public import LeanLab.Verified.AutomaticRank

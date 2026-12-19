@@ -42,6 +42,21 @@ import LeanLab
 #print axioms LeanLab.DirectedSteiner.xor_cutLP_feasible
 #print axioms LeanLab.DirectedSteiner.xor_cutLP_lower
 #print axioms LeanLab.DirectedSteiner.xor_unbounded_gap
+#print axioms LeanLab.DirectedSteiner.GreedySpan.buy_minimal
+#print axioms LeanLab.DirectedSteiner.GreedySpan.layerBound_le
+#print axioms LeanLab.DirectedSteiner.WeightedXor.solve_eq_optimum
+#print axioms LeanLab.DirectedSteiner.WeightedXor.xor_optimum_eq_layers
+#print axioms LeanLab.DirectedSteiner.closureDP_eq_optimum
+#print axioms LeanLab.DirectedSteiner.layeredXor_positive_unbounded_gap
+#print axioms LeanLab.DirectedSteiner.cutPacking_le_cost
+#print axioms LeanLab.DirectedSteiner.nested_cutPacking_le_chainLowerBound
+#print axioms LeanLab.DirectedSteiner.chainLowerBound_le_fracCost
+#print axioms LeanLab.DirectedSteiner.polymatroid_le_cost
+#print axioms LeanLab.DirectedSteiner.MandatoryPrice.bound_le_cost
+#print axioms LeanLab.DirectedSteiner.MandatoryPrice.optimum_eq_floor_iff
+#print axioms LeanLab.DirectedSteiner.MandatoryPrice.solve_sound
+#print axioms LeanLab.DirectedSteiner.AutomaticRank.bound_le_cost
+#print axioms LeanLab.DirectedSteiner.AutomaticRank.solve_sound
 LEAN
 AXIOM_OUT="$(lake env lean "$TMP_CHECK" 2>&1)"
 echo "$AXIOM_OUT"
@@ -52,7 +67,19 @@ if echo "$AXIOM_OUT" | grep -q 'sorryAx'; then
   echo "ERROR: sorryAx detected in verified theorem axioms!"
   exit 1
 fi
-NONSTD="$(echo "$AXIOM_OUT" | grep "depends on axioms:" | sed -E 's/.*\[(.*)\]/\1/' | tr ',' '\n' | tr -d ' ' | grep -vE '^(propext|Classical\.choice|Quot\.sound|Lean\.ofReduceBool|Lean\.trustCompiler)?$' || true)"
+NONSTD="$(echo "$AXIOM_OUT" | python3 -c '
+import re, sys
+txt = sys.stdin.read()
+allowed = {"propext", "Classical.choice", "Quot.sound", "Lean.ofReduceBool", "Lean.trustCompiler"}
+bad = []
+for m in re.finditer(r"depends on axioms:\s*\[([^\]]*)\]", txt, re.S):
+    for ax in m.group(1).split(","):
+        ax = ax.strip()
+        if ax and ax not in allowed:
+            bad.append(ax)
+if bad:
+    print("\n".join(bad))
+')"
 if [ -n "$NONSTD" ]; then
   echo "ERROR: Non-standard axioms detected:"
   echo "$NONSTD"
