@@ -65,6 +65,24 @@ import LeanLab
 #print axioms LeanLab.DirectedSteiner.cutFeasible_of_deletions
 #print axioms LeanLab.DirectedSteiner.packing_of_support
 #print axioms LeanLab.DirectedSteiner.triangle_le_cost
+#print axioms LeanLab.DirectedSteiner.sunflowerCounterexample_optimum
+#print axioms LeanLab.DirectedSteiner.sunflowerCounterexample_delete_petal_infeasible
+#print axioms LeanLab.DirectedSteiner.factorCore_optimum_eq
+#print axioms LeanLab.DirectedSteiner.factorCore_multiTail_card_le
+#print axioms LeanLab.DirectedSteiner.dominance_delete_optimum_eq
+#print axioms LeanLab.DirectedSteiner.factorCore_cutFeasible_iff
+#print axioms LeanLab.DirectedSteiner.factorCore_lift_packing
+#print axioms LeanLab.DirectedSteiner.factorCore_project_packing
+#print axioms LeanLab.DirectedSteiner.factorCore_chainLowerBound_le
+#print axioms LeanLab.DirectedSteiner.CoreCut.chainExample_drop
+#print axioms LeanLab.DirectedSteiner.pruneTail_minimal
+#print axioms LeanLab.DirectedSteiner.ValidTails.optimum_eq
+#print axioms LeanLab.DirectedSteiner.ValidTails.cutFeasible_iff
+#print axioms LeanLab.DirectedSteiner.ValidTails.chainLowerBound_eq
+#print axioms LeanLab.DirectedSteiner.singleTailSub_hub_digraph
+#print axioms LeanLab.DirectedSteiner.singleTail_singleton_target_optimum
+#print axioms LeanLab.DirectedSteiner.optimum_eq_iff_schedule
+#print axioms LeanLab.DirectedSteiner.optimum_eq_top_iff_schedule
 LEAN
 AXIOM_OUT="$(lake env lean "$TMP_CHECK" 2>&1)"
 echo "$AXIOM_OUT"

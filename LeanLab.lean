@@ -18,3 +18,7 @@ public import LeanLab.Verified.MandatoryPrice
 public import LeanLab.Verified.AutomaticRank
 public import LeanLab.Verified.ReachSlice
 public import LeanLab.Verified.CutTriangle
+public import LeanLab.Verified.SunflowerCompression
+public import LeanLab.Verified.SunflowerCutLP
+public import LeanLab.Verified.TailReduction
+public import LeanLab.Verified.TentacleFPT

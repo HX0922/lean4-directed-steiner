@@ -27,6 +27,10 @@ This project formalizes the Directed Steiner Hypertree problem in Lean 4 v4.37.0
 - [`LeanLab/Verified/AutomaticRank.lean`](LeanLab/Verified/AutomaticRank.lean) — Automatic binary rank lower bound from two same-order greedy completions (`bound_le_cost`, `candidate_optimal_iff`, `solve_sound`).
 - [`LeanLab/Verified/ReachSlice.lean`](LeanLab/Verified/ReachSlice.lean) — Forward-backward pruning preserves exact `OPT`, full fractional Cut-LP, and, on feasible instances, `LB_chain`, lifting pruned cut certificates and optimal solutions directly back to full hypergraphs (`ValidSlice.optimum_eq`, `ValidSlice.lift_packing`, `ValidSlice.certify`).
 - [`LeanLab/Verified/CutTriangle.lean`](LeanLab/Verified/CutTriangle.lean) — Mandatory-edge sufficiency for exact Cut-LP under all nonnegative weights (`mandatoryEdges_le_fracCost`), single-edge deletion certificate for half-integral full-cut feasibility (`cutFeasible_of_deletions`), and interacting-cut integrality-gap certification (`triangle_le_cost`).
+- [`LeanLab/Verified/SunflowerCompression.lean`](LeanLab/Verified/SunflowerCompression.lean) — Counterexample showing naive petal deletion breaks feasibility (`sunflowerCounterexample_optimum`, `sunflowerCounterexample_delete_petal_infeasible`), OPT-preserving common-core factoring (`factorCore_optimum_eq`, `factorCore_multiTail_card_le`), and prerequisite-dominance arc deletion (`dominance_delete_optimum_eq`).
+- [`LeanLab/Verified/SunflowerCutLP.lean`](LeanLab/Verified/SunflowerCutLP.lean) — Bidirectional preservation of the full fractional Cut-LP and sparse cut packings under common-core factoring (`factorCore_cutFeasible_iff`, `factorCore_lift_packing`, `factorCore_project_packing`), together with chain-bound non-increase (`factorCore_chainLowerBound_le`) and a strict `2 → 1` drop counterexample (`CoreCut.chainExample_drop`).
+- [`LeanLab/Verified/TailReduction.lean`](LeanLab/Verified/TailReduction.lean) — Simultaneous cycle-safe minimization of redundant tail vertices (`pruneTail_minimal`) preserving reachability, `OPT`, full Cut-LP, sparse packings, and `chainLowerBound` (`ValidTails.optimum_eq`, `ValidTails.cutFeasible_iff`, `ValidTails.chainLowerBound_eq`).
+- [`LeanLab/Verified/TentacleFPT.lean`](LeanLab/Verified/TentacleFPT.lean) — Reduction of single-tail subproblems to directed Steiner trees with exact singleton-target chain bound (`singleTailSub_hub_digraph`, `singleTail_singleton_target_optimum`), exact zero-double-counting multi-tail schedule decomposition (`optimum_eq_iff_schedule`, `optimum_eq_top_iff_schedule`), and parameter bounds `2|M| ≤ τ` and `∑ |D_j| ≤ |T| + τ` (enumeration algorithm and runtime bounds are not formalized).
 
 ## Docs & Experiments
 - [`docs/DirectedSteiner.md`](docs/DirectedSteiner.md) — Mathematical formulation and Lean mapping
@@ -39,6 +43,7 @@ This project formalizes the Directed Steiner Hypertree problem in Lean 4 v4.37.0
 - [`docs/experiments/2026-12-19-reach-slice.md`](docs/experiments/2026-12-19-reach-slice.md) — Full-graph lifting of pruned certificates on NCI-PID & Reactome pathways
 - [`docs/experiments/2026-12-19-random-weights.md`](docs/experiments/2026-12-19-random-weights.md) — Synthetic positive integer weight perturbations across 16,168 unique `(target, weight)` runs, all matched by exact rational packing and feasible certificates
 - [`docs/experiments/2026-12-19-cut-triangle.md`](docs/experiments/2026-12-19-cut-triangle.md) — Strictly positive integer weight counterexample on NCI-PID target 4785 (`LP = 40 < OPT = 41`, Lean-checked on the full graph with `native_decide`; parametric family `37 + 3k` vs. `37 + 4k`)
+- [`docs/experiments/2026-12-21-safe-compression.md`](docs/experiments/2026-12-21-safe-compression.md) (with [`2026-12-21-sunflower-compression.md`](docs/experiments/2026-12-21-sunflower-compression.md)) — Iterative `factorCore` + `Dominates` compression on 2,000 random tiny graphs and 4,834 real unit-weight targets (`τ` reduced by 30.4% overall and 31.5% on the 532 hard-core targets with 4,834/4,834 OPT match); `TentacleFPT` prototype (`|M| ≤ 8`) matches OPT on 3,566/3,566 small instances but covers only 39/532 (7.3%) hard-core targets
 - [`docs/references/README.md`](docs/references/README.md) — Reference index (PDFs omitted)
 
 ## Verification
@@ -47,4 +52,4 @@ This project formalizes the Directed Steiner Hypertree problem in Lean 4 v4.37.0
 bash scripts/verify_lean.sh
 ```
 
-This builds 17 verified modules and audits the axiom dependencies of 42 selected declarations, including one basic example. External datasets and generated instance certificates are excluded.
+This builds 21 verified modules and audits the axiom dependencies of 60 selected declarations, including one basic example. External datasets and generated instance certificates are excluded.

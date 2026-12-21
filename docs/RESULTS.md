@@ -1,6 +1,6 @@
 # 有向超图 Steiner 问题的研究进展
 
-截至 2026-12-19，项目研究两个问题。**Q1** 关注如何避免枚举全部割，快速得到可核验的费用下界，以及何时能超过全割 LP。**Q2** 关注哪些共享结构允许多项式时间精确求解。
+截至 2026-12-21，项目研究两个问题。**Q1** 关注如何避免枚举全部割，快速得到可核验的费用下界，以及何时能超过全割 LP。**Q2** 关注哪些共享结构允许多项式时间精确求解。
 
 - **Q1 有两种不同的进展。** 在可行实例上，把割的源侧限制成一条包含链，最好的打包值恰为链下界。放开这个限制可以改善下界，但任何割打包仍受全割 LP 限制。另一条路线用线性秩，在特定异或族上达到整数最优值，并严格超过全割 LP（维数至少为 2）。
 - **Q2 有特例与状态数界。** 全空间异或目标可归结为最小权基。必需关系有小链覆盖时，可达状态较少。项目尚无一般共享结构的可解性分类。
@@ -65,6 +65,9 @@ $$D=\max_{\text{源侧两两按包含可比的打包}}\sum_X y_X
 | [HypergraphReductions](../LeanLab/Verified/HypergraphReductions.lean) | 封闭集刻画、枢纽替换、用零费辅助边合并两个输入的一步变换。后两者保持 OPT。 | 没有形式化树宽算法或复杂度归约。 |
 | [ReachSlice](../LeanLab/Verified/ReachSlice.lean) | 满足 `ValidSlice` 的裁剪保持 OPT 与全割 LP，可行时也保持 $D$。割证书可提升回原图。 | 裁剪可减少实际规模，未给出最坏规模改进。 |
 | [CutTriangle](../LeanLab/Verified/CutTriangle.lean) | `mandatoryEdges_le_fracCost` 证明必选边集本身可行时，任意非负权下全割 LP 等于 OPT；`cutFeasible_of_deletions` 与 `triangle_le_cost` 由单边删除与三割交互认证半整数解与严格整性间隙。 | 必选边条件解释了单位权样本中的 3,149 个目标，但不覆盖其余 532 个非平凡目标。 |
+| [SunflowerCompression](../LeanLab/Verified/SunflowerCompression.lean) 与 [SunflowerCutLP](../LeanLab/Verified/SunflowerCutLP.lean) | 给出直接删花瓣破坏可行性的反例（`sunflowerCounterexample_optimum` / `_delete_petal_infeasible`）；证明同头共核安全提核保持 OPT、全割 LP 与稀疏割打包（`factorCore_optimum_eq`、`factorCore_cutFeasible_iff`、`factorCore_lift_packing` / `_project_packing`），但链下界只平不升且可严格从 2 降至 1（`factorCore_chainLowerBound_le`、`CoreCut.chainExample_drop`）；证明基于必需前驱的整边支配删除保持 OPT（`dominance_delete_optimum_eq`）。 | 属于局部等价归约，不改善全割 LP 整性间隙；压缩前链下界仍值得保留。 |
+| [TailReduction](../LeanLab/Verified/TailReduction.lean) | 基于 `Forces` 给出含环安全、可全图同步执行的顺序去冗余尾点算子 `pruneTail`，达到局部最小尾基数（`pruneTail_minimal`），同时保持可达性、OPT、全割 LP、稀疏割打包与链下界（`ValidTails.optimum_eq`、`_cutFeasible_iff`、`_chainLowerBound_eq`）。 | 保持原图所有可达闭包的启用条件，未改变边集拓扑或消去独立多尾输入。 |
+| [TentacleFPT](../LeanLab/Verified/TentacleFPT.lean) | 单尾子问题经枢纽归约成为有向 Steiner 树，单目标可达时链下界精确（`singleTailSub_hub_digraph`、`singleTail_singleton_target_optimum`）；一般超图按多尾边触发序列做零重复计费精确分解（`optimum_eq_iff_schedule`、`optimum_eq_top_iff_schedule`），并证明 $2\lvert M\rvert\le\tau$ 与组需求总量 $\le\lvert T\rvert+\tau$。 | 仅形式化精确分解与参数界；调度枚举、一般多目标 DST 求解器及运行时间未形式化，仅适用于多尾边数很小的实例。 |
 
 ## 5. 实验结果 [E]
 
@@ -74,10 +77,11 @@ $$D=\max_{\text{源侧两两按包含可比的打包}}\sum_X y_X
 - [两张单位权网络](experiments/2026-12-19-real-networks.md) 有 4,834 个可达单终点，其中 1,837 个裁剪后仅一条边。基础流程有 4,829 例上下界相等。另 5 例中，4 例改善可行方案，1 例提高下界。最终全体的未取整打包值与可行费用一致。650 例链下界偏低，其中 532 例单靠必需边也无法到达。目标共享图和源点，不是独立网络样本。
 - [随机权扰动实验](experiments/2026-12-19-random-weights.md) 在 650 个链下界偏低目标（含上述 532 个必选边不足目标）上测试 4 类合成正整数权 × 3 种子共 7,800 次，另加全部 4,834 目标 × 2 场景对照（合并去重 16,168 个组合）。最终全部 16,168 组合均由精确有理割打包与可行整数方案核验取等（原先依赖 HiGHS 的最后 7 行已补齐精确有理证书；116 次基版稀疏上升缺口全部落在该 532 个目标内）。结论仅针对抽样的合成整数权分布。
 - [原图定向赋权反例](experiments/2026-12-19-cut-triangle.md) 保持 NCI-PID 原图、源集和目标 4785 不变，构造严格正整数费用得到全割 LP = 40 < OPT = 41（**[L\*]** 原图 Lean 检查，使用 `native_decide`）；同一赋权规则对任意正整数 $k\ge1$ 给出 $37+3k$ 与 $37+4k$（**[P]** 纸面证明）。这与随机样本取等相容，但排除了该图在任意正权下全割多面体都整的猜想。
+- [安全压缩与低触手原型实测](experiments/2026-12-21-safe-compression.md)（含[形式化前审计](experiments/2026-12-21-sunflower-compression.md)）：2,000 个随机微型图（含环 1,832 个）迭代执行 `factorCore` 与 `Dominates` 保 OPT 2,000/2,000。在全部 4,834 个真实单位权目标上迭代至不动点，总边数降 23.0%、多尾边降 33.6%、触手数 $\tau$ 降 30.4%（532 硬核 $\tau$ 降 31.5%，中位 2,496 → 1,664），压缩后 OPT 4,834/4,834 精确一致；但硬核剩余多尾边中 83.5%（Reactome 97.4%）头集唯一，局部同头提核无法继续压缩。按 `TentacleFPT` 实现的调度原型在压缩后 $\lvert M\rvert\le8$ 的 3,566 个小实例上 3,566/3,566 精确匹配 OPT（16 核 2.6 s），但仅覆盖 532 硬核中的 39 个（7.3%），不能把低触手原型推广到硬核全集。
 
 ## 6. 验证范围
 
-- **[L]** [验证脚本](../scripts/verify_lean.sh) 构建 LeanLab，扫描 `Verified/` 中的占位符与公理声明，并对清单中的 42 条声明运行 `#print axioms`（含基础示例）。本次构建覆盖 17 个验证模块，清单输出只涉及 `propext`、`Classical.choice`、`Quot.sound`。脚本的允许列表还包含 `Lean.ofReduceBool` 和 `Lean.trustCompiler`，本次清单未用到这两项。清单没有逐条覆盖全部定理。
+- **[L]** [验证脚本](../scripts/verify_lean.sh) 构建 LeanLab，扫描 `Verified/` 中的占位符与公理声明，并对清单中的 60 条声明运行 `#print axioms`（含基础示例 `LeanLab.exists_prime_ge`）。本次构建覆盖 21 个验证模块，清单输出只涉及 `propext`、`Classical.choice`、`Quot.sound`。脚本的允许列表还包含 `Lean.ofReduceBool` 和 `Lean.trustCompiler`，本次清单未用到这两项。清单没有逐条覆盖全部定理。
 - **[L]** 实验记录另有 3 份裁剪图实例检查。**[L\*]** [3 份原图裁剪检查](experiments/2026-12-19-reach-slice.md) 与 [1 份原图间隙反例检查](experiments/2026-12-19-cut-triangle.md)（NCI-PID 目标 4785）使用 `native_decide`，额外信任编译执行。均为抽样，生成文件不随仓库分发。其余目标的证书用 Python 检查。原始数据转换与序列化未形式化。
 
 ## 7. 与已有工作的关系
